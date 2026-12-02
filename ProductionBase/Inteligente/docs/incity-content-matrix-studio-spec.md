@@ -5,7 +5,7 @@
 **Edition:** Odoo 19 Community  
 **Primary pilot:** InCity / Invisible City Tours (`incity_site` on Frank)  
 **Owner:** Inteligente (WeRa Global)  
-**Status:** Implemented on Frank pilot (`incity_site`) — module `19.0.1.7.2` (P0–P4 + Discuss Matrix Bot)  
+**Status:** Implemented on Frank pilot (`incity_site`) — module `19.0.1.8.0` (P0–P4 + Discuss bot + Apply Tier A/B)  
 **Related:** copywriting analysis, redacted content matrix, operator guide, DOM anchor map
 
 ---
@@ -377,7 +377,8 @@ APPLY_REGISTRY = {
 }
 ```
 
-v1 default all `manual_checklist`: export “paste list” for Website Editor.
+Defaults: InCity `APPLY_REGISTRY` maps meta → `website_page_field` and body anchors → `ir_ui_view_replace` under `#dom_id`.
+Dry-run plans diffs; execute (Manager + confirm) writes fields/arch. Unmapped or unsafe rows stay `manual_checklist`.
 
 ### 9.2 Verify
 - Input: website_id, optional url list
@@ -440,7 +441,7 @@ inteligente_content_matrix/
 ```
 
 **Manifest depends:** `['mail', 'website', 'portal']`  
-**Version:** `19.0.1.7.2`  
+**Version:** `19.0.1.8.0`  
 **License:** LGPL-3 (align WeRa/Odoo CE)  
 **Author:** Inteligente / WeRa Global
 

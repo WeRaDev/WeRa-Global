@@ -241,6 +241,7 @@ class TestVerifyApply(TransactionCase):
                 "website_id": self.website.id,
                 "dry_run": False,
                 "manager_confirm": False,
+                "auto_apply": False,
             }
         )
         # Ensure current user is manager (admin usually is after install)
@@ -254,3 +255,15 @@ class TestVerifyApply(TransactionCase):
         run.action_run_apply()
         self.assertTrue(run.line_ids)
         self.assertTrue(all(l.status == "done" for l in run.line_ids))
+
+    def test_apply_auto_off_forces_checklist(self):
+        run = self.env["copywriting.apply.run"].create(
+            {
+                "website_id": self.website.id,
+                "page_ids": [(6, 0, self.page.ids)],
+                "dry_run": True,
+                "auto_apply": False,
+            }
+        )
+        run.action_build_checklist()
+        self.assertTrue(all(l.apply_method == "manual_checklist" for l in run.line_ids))

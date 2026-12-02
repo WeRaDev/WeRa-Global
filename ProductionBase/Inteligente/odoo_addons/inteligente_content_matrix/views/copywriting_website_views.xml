@@ -8,6 +8,7 @@
                 <field name="name"/>
                 <field name="code"/>
                 <field name="base_url"/>
+                            <field name="auto_apply_on_decide"/>
                 <field name="page_count"/>
                 <field name="section_count"/>
                 <field name="approved_count"/>

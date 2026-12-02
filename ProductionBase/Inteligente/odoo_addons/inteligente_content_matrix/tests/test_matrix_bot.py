@@ -147,3 +147,77 @@ class TestMatrixBotAndPreview(TransactionCase):
         # number maps to first option
         resolved = Bot._resolve_choice("1", session, self.env.user)
         self.assertEqual(resolved, "next")
+
+    def test_bot_nextpage_on_empty_page_intro(self):
+        """Regression: Choose another page from empty page_intro must work."""
+        self.section.status = "approved"
+        Bot = self.env["copywriting.matrix.bot"]
+        bot_partner = self.env.ref("inteligente_content_matrix.partner_matrix_bot")
+        channel = self.env["discuss.channel"]._get_or_create_chat([bot_partner.id])
+        user_partner = self.env.user.partner_id
+        session = self.env["copywriting.session"].create(
+            {
+                "website_id": self.website.id,
+                "refresh_matrix_on_start": False,
+            }
+        )
+        session.action_start()
+        session.action_proceed()
+        session.current_page_id = self.page
+        session.action_choose_page()
+        self.assertEqual(session.state, "page_intro")
+        session.discuss_channel_id = channel.id
+        opts = Bot._options_for(session, self.env.user)
+        self.assertTrue(any(cmd == "nextpage" for cmd, _ in opts))
+        Bot.apply_from_message(
+            channel,
+            self.env["mail.message"],
+            {"body": "nextpage", "author_id": user_partner.id},
+        )
+        session.invalidate_recordset()
+        self.assertEqual(session.state, "page_select")
+        # no Invalid session step error posted
+        bot_msgs = channel.message_ids.filtered(lambda m: m.author_id == bot_partner)
+        bodies = " ".join(bot_msgs.mapped("body") or [])
+        self.assertNotIn("Invalid session step", bodies)
+        self.assertIn("page_select", bodies)
+
+
+    def test_bot_redo_option_on_empty_page(self):
+        self.section.status = "approved"
+        self.section.content_final = "FINAL KEEP"
+        Bot = self.env["copywriting.matrix.bot"]
+        bot_partner = self.env.ref("inteligente_content_matrix.partner_matrix_bot")
+        channel = self.env["discuss.channel"]._get_or_create_chat([bot_partner.id])
+        user_partner = self.env.user.partner_id
+        session = self.env["copywriting.session"].create(
+            {
+                "website_id": self.website.id,
+                "refresh_matrix_on_start": False,
+            }
+        )
+        session.action_start()
+        session.action_proceed()
+        session.current_page_id = self.page
+        session.action_choose_page()
+        session.discuss_channel_id = channel.id
+        opts = Bot._options_for(session, self.env.user)
+        self.assertTrue(any(cmd == "redo" for cmd, _ in opts))
+        Bot.apply_from_message(
+            channel,
+            self.env["mail.message"],
+            {"body": "redo", "author_id": user_partner.id},
+        )
+        session.invalidate_recordset()
+        self.section.invalidate_recordset()
+        self.assertEqual(session.state, "page_intro")
+        self.assertEqual(self.section.status, "pending_review")
+        self.assertEqual(self.section.content_final, "FINAL KEEP")
+        bodies = " ".join(
+            channel.message_ids.filtered(
+                lambda m: m.author_id == bot_partner
+            ).mapped("body")
+            or []
+        )
+        self.assertIn("Reopened", bodies)
+        self.assertNotIn("Invalid session step", bodies)

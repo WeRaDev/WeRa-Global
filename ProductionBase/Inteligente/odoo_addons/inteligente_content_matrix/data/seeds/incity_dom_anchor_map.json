@@ -111,27 +111,33 @@
         },
         {
           "anchor_key": "global.footer.about",
-          "dom_id": "global-footer",
+          "dom_id": "global-footer-about",
           "preview_mode": "fragment",
-          "preview_url": "https://www.invisiblecity.site/#global-footer"
+          "preview_url": "https://www.invisiblecity.site/#global-footer-about"
         },
         {
           "anchor_key": "global.footer.whatsapp",
-          "dom_id": "global-footer",
+          "dom_id": "global-footer-whatsapp",
           "preview_mode": "fragment",
-          "preview_url": "https://www.invisiblecity.site/#global-footer"
+          "preview_url": "https://www.invisiblecity.site/#global-footer-whatsapp"
         },
         {
           "anchor_key": "global.footer.follow",
-          "dom_id": "global-footer",
+          "dom_id": "global-footer-follow",
           "preview_mode": "fragment",
-          "preview_url": "https://www.invisiblecity.site/#global-footer"
+          "preview_url": "https://www.invisiblecity.site/#global-footer-follow"
         },
         {
           "anchor_key": "global.footer.odoo_chrome",
-          "dom_id": "global-footer",
+          "dom_id": "global-footer-odoo",
           "preview_mode": "fragment",
-          "preview_url": "https://www.invisiblecity.site/#global-footer"
+          "preview_url": "https://www.invisiblecity.site/#global-footer-odoo"
+        },
+        {
+          "anchor_key": "global.footer.contact",
+          "dom_id": "global-footer-contact",
+          "preview_mode": "fragment",
+          "preview_url": "https://www.invisiblecity.site/#global-footer-contact"
         }
       ]
     },

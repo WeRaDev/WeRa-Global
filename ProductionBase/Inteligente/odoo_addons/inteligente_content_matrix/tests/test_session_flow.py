@@ -141,9 +141,94 @@ class TestCopywritingSessionFlow(TransactionCase):
         with self.assertRaises(UserError):
             session.action_proceed()
 
+    def test_nextpage_from_empty_page_intro(self):
+        """Bot offers nextpage on page_intro when all sections already closed."""
+        self.s1.status = "approved"
+        self.s2.status = "updated"
+        session = self.env["copywriting.session"].create(
+            {
+                "website_id": self.website.id,
+                "refresh_matrix_on_start": False,
+            }
+        )
+        session.action_start()
+        session.action_proceed()
+        session.current_page_id = self.page
+        session.action_choose_page()
+        self.assertEqual(session.state, "page_intro")
+        self.assertFalse(session._pending_sections_for_page(self.page))
+        session.action_next_page()
+        self.assertEqual(session.state, "page_select")
+        self.assertFalse(session.current_page_id)
+        self.assertEqual(self.page.status, "done")
+
+    def test_nextpage_blocked_when_page_intro_has_pending(self):
+        session = self.env["copywriting.session"].create(
+            {
+                "website_id": self.website.id,
+                "refresh_matrix_on_start": False,
+            }
+        )
+        session.action_start()
+        session.action_proceed()
+        session.current_page_id = self.page
+        session.action_choose_page()
+        with self.assertRaises(UserError):
+            session.action_next_page()
+
+    def test_redo_page_reopens_closed_sections(self):
+        self.s1.status = "approved"
+        self.s1.content_final = "KEEP ME"
+        self.s2.status = "skipped"
+        session = self.env["copywriting.session"].create(
+            {
+                "website_id": self.website.id,
+                "refresh_matrix_on_start": False,
+            }
+        )
+        session.action_start()
+        session.action_proceed()
+        session.current_page_id = self.page
+        session.action_choose_page()
+        self.assertFalse(session._pending_sections_for_page(self.page))
+        session.action_redo_page()
+        self.assertEqual(session.state, "page_intro")
+        self.assertEqual(self.s1.status, "pending_review")
+        self.assertEqual(self.s1.content_final, "KEEP ME")
+        self.assertEqual(self.s2.status, "pending_review")
+        self.assertEqual(self.page.status, "in_progress")
+        self.assertEqual(len(session._pending_sections_for_page(self.page)), 2)
+        session.action_start_sections()
+        self.assertEqual(session.current_section_id, self.s1)
+
     def test_one_active_session(self):
         Session = self.env["copywriting.session"]
         s1 = Session.create({"website_id": self.website.id})
         s1.action_start()
         with self.assertRaises(ValidationError):
             Session.create({"website_id": self.website.id})
+
+
+@tagged("post_install", "-at_install")
+class TestMatrixRefreshFlag(TransactionCase):
+    def test_refresh_flag_default_and_action_exists(self):
+        Website = self.env["copywriting.website"].create(
+            {"name": "R", "code": "refresh_site", "base_url": "https://example.test"}
+        )
+        page = self.env["copywriting.page"].create(
+            {"website_id": Website.id, "name": "Home", "url": "/", "sequence": 10}
+        )
+        self.env["copywriting.section"].create(
+            {
+                "page_id": page.id,
+                "name": "H1",
+                "anchor_key": "home.hero.h1",
+                "role": "h1",
+                "dom_id": "home-hero",
+                "content_current": "OLD",
+                "status": "pending_review",
+            }
+        )
+        session = self.env["copywriting.session"].create({"website_id": Website.id})
+        self.assertTrue(session.refresh_matrix_on_start)
+        self.assertTrue(hasattr(session, "action_refresh_matrix_facts"))

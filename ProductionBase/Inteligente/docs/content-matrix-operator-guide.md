@@ -24,9 +24,10 @@ Assign groups under **Settings → Users**. Admin is Manager by default after in
 
 1. **Content Matrix → Review Sessions → New**
 2. Pick website (`incity`). Optional: limit **Page scope** (e.g. Home only).
-3. **Start** → read executive summary → **Proceed**.
-4. Select a page → **Open page** → read analysis/guidelines → **Start sections**.
-5. For each section walk the script:
+3. Leave **Refresh facts from live site on Start** ON (default) so 4.1 Fact is pulled from the public URL before intro — or turn it off to keep seeded matrix facts. You can also click **Refresh facts from live** anytime (except finished).
+4. **Start** → (optional live refresh) → read executive summary → **Proceed**.
+5. Select a page → **Open page** → read analysis/guidelines → **Start sections**.
+6. For each section walk the script:
    - **4.1 Fact** — exact live/import text (read-only) → **Next**
    - **4.2 Interpretation** — adjust if needed → **Next**
    - **4.3 Suggestion** — adjust if needed → **Next**
@@ -35,8 +36,8 @@ Assign groups under **Settings → Users**. Admin is Manager by default after in
      - **Edit final** → edit text → **Save edited final** → status `updated`
      - **Reject interpretation** → **note required** → returns to 4.2
      - **Skip section** (Manager only) → status `skipped`
-6. When the page is complete → **Finish session** or **Choose another page**.
-7. Chatter posts a finish summary (Discuss notification to the operator).
+7. When the page is complete → **Finish session** or **Choose another page**.
+8. Chatter posts a finish summary (Discuss notification to the operator).
 
 Progress bar = sections closed (`approved` / `updated` / `skipped`) over sections in scope.
 
@@ -135,15 +136,25 @@ Expect `200` both. Login: admin email on Frank; password in host secrets (not in
 
 Public site content is **not** changed by verify.
 
-## Apply checklist (P4)
+## Staging before live apply
+See `ops/docs/incity-staging-apply.md`. Use DB `incity_site_staging` (or equivalent) for execute + visual QA. Production apply only after staging looks correct. Bad live apply: open the run → **Rollback from snapshots**.
 
-1. **Content Matrix → Apply Runs → New** (dry-run left ON).
-2. **Build checklist (dry-run)** — lists every `approved`/`updated` section with `apply_method != none` and non-empty final.
-3. Paste finals into Website Editor using the checklist (v1 does **not** auto-rewrite HTML).
-4. Optional Manager path: uncheck dry-run, tick confirm, **Run apply** — marks lines done + version snapshot `apply` only (still no HTML rewrite).
-5. Re-run **Verify** after paste; drift/missing for applied anchors should clear.
+## Apply (P4) — Tier A/B auto + checklist
 
-`APPLY_REGISTRY` may document per-anchor notes (e.g. `incity:home.footer.about`); auto `website_page_field` / `ir_ui_view_replace` stay blocked in v1.
+1. **Content Matrix → Apply Runs → New** (dry-run ON, **Auto apply** ON).
+2. Website = `incity`. Optional page scope (e.g. Home).
+3. Ensure matrix website has **Odoo Website** linked (`copywriting.website.website_id`) so Tier A can find `website.page`.
+4. **Build checklist (dry-run)** — plans:
+   - **Tier A** `website_page_field`: SEO meta (`*.meta.description` → `website_meta_description`)
+   - **Tier B** `ir_ui_view_replace`: text under live `#dom_id` (match on `content_current`)
+   - **manual_checklist**: paste rows when auto cannot safely match
+5. Review **Lines** + planned **diff**. Blocked = drift / missing `#dom_id` / no page — paste those manually.
+6. Manager execute: uncheck dry-run, tick **I confirm apply to live site**, **Run apply**.
+7. Re-run **Verify**. Hard-refresh public pages; restart Odoo if QWeb arch cache sticks.
+
+Kill-switch: Settings parameter `inteligente_content_matrix.auto_apply_enabled` = False (or uncheck Auto apply on the run).
+
+Safety: auto Tier B only replaces when live text still matches **content_current** (or already equals final). Arch/field snapshots stored on apply lines.
 
 ## After a full Home cycle
 

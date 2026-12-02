@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Inteligente Content Matrix Studio",
-    "version": "19.0.1.7.2",
+"version": "19.0.1.9.6",
     "category": "Website",
     "summary": "Content matrix and guided copy review for Odoo CE websites",
     "description": """
@@ -15,6 +15,8 @@ Content Matrix Studio (P0–P4 + Discuss bot)
 - Verify runs (fetch/hash) + manual apply checklist (P4)
 - Discuss Matrix Bot: option buttons, combined section cards,
   Website Edit deep-links (?enable_editor=1#dom_id) with iframe scroll
+- Apply Tier A/B + auto-apply on Accept/Edit (website flag)
+- Location map P0 + chrome inventory (nav/lang/copyright)
     """,
     "author": "Inteligente / WeRa Global",
     "license": "LGPL-3",

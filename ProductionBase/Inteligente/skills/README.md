@@ -20,3 +20,6 @@ Each skill should define:
 - expected_outputs
 - failure_modes
 - handoff_notes
+
+## Project skills
+7. `odoo-custom-app-cost-efficient` — cost-efficient Odoo custom apps (Content Matrix / Discuss bot / apply-verify); see `odoo-custom-app-cost-efficient/SKILL.md`.

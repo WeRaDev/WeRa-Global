@@ -1,0 +1,398 @@
+{
+  "executive_summary": "<p><b>Invisible City Tours</b> is a guide-led <b>private day-trip</b> brand on the Lisbon–Cascais–Cabo da Roca–Sintra corridor.\nPhase-1 site is brochure + lead capture (WhatsApp / form); the guide schedules manually — no fake instant book.</p>\n<p><b>Positioning to defend:</b> only your group · flexible Lisbon <i>or</i> Sintra start · story-led local guide · optional Goodfoot park-care · mid private price band.\nCostume/convertible is supporting colour, not the only headline.</p>\n<p><b>Matrix job (this refresh):</b> kill ALL CAPS, typos, leftover PT/BR promo, Odoo footer chrome, and vague tour blurbs;\nreplace with scannable EN copy, clear CTAs, and from-€ package honesty where prices appear.</p>\n<p><b>Coverage:</b> Home, Contact, Tours from Lisbon, Tours from Sintra, INTV, Reviews, Vasco/Goodfoot, Privacy.</p>",
+  "pages": {
+    "/": {
+      "analysis_html": "<p><b>Home (live re-audit 2026-11-26).</b> Strong brand idea (story-led Sintra + Goodfoot) is still undermined by ALL CAPS, typos (TOTTALY/FOLOW/REGENARATION/MAKE´S), duplicate hero claims, a Brazilian R$ promo block, and Odoo “ABOUT US” chrome leaking into footer fields.</p>\n<p><b>Hero:</b> “EASY SINTRA” + “ALL ABOUT VISITING PARADISE” reads generic OTA, not private-day differentiation. Body dumps multiple messages into one blob.</p>\n<p><b>Goodfoot / Gourmet:</b> idea is distinctive; live spelling and CAPS destroy trust. CTAs (“FROM”, bare “VASCO DA LAMA”) do not say what happens next.</p>\n<p><b>Priority:</b> one hero promise → one primary CTA (Explore tours / WhatsApp) → Goodfoot as optional upgrade → remove R$ block → clean footer.</p>",
+      "guidelines_html": "<ul>\n<li>Title case or sentence case only — no ALL CAPS display type.</li>\n<li>Lead with private day + your pace; Goodfoot second; theatre third.</li>\n<li>One idea per block; strip duplicate claims.</li>\n<li>CTAs name the next step (tours list, WhatsApp, meet Vasco).</li>\n<li>No non-EUR currencies or marketplace promo leftovers.</li>\n</ul>"
+    },
+    "/contactus": {
+      "analysis_html": "<p><b>Contact (re-audit).</b> Page still mixes PT headings/labels with EN intent. Meta is opaque. Form labels and success copy should be EN-primary for brochure phase; keep phone/email/WhatsApp impossible to miss. No fake “book online” language.</p>",
+      "guidelines_html": "<ul><li>EN primary labels.</li><li>WhatsApp + phone + email above the fold.</li><li>Promise reply SLA, not instant confirmation.</li><li>Success state tells guest what happens next.</li></ul>"
+    },
+    "/tours-from-lisbon": {
+      "analysis_html": "<p><b>Tours from Lisbon (re-audit 2026-12-01).</b> Live SKUs: Classic Grand €150–€180 (8–9h), Classic Short €120–€140 (6h), INTV Grand €190–€220 (8h guided interior). Copy is long-form with CAPS/typos and BOOK NOW. Use Mr. Local card pattern + live prices (not resume).</p>",
+      "guidelines_html": "<ul><li>Each tour: name, duration, from-€ Full/Waning, stops, inclusions, WhatsApp CTA.</li><li>Meta: private + Sintra + Pena/coast landmarks.</li><li>Ticket-in and lunch&gt;3 only if operator-confirmed.</li></ul>"
+    },
+    "/tours-from-sintra": {
+      "analysis_html": "<p><b>Tours from Sintra (re-audit 2026-12-01).</b> Live SKUs: Twin Peaks €150/4h, Good Foot €100, À la carte €170. Lead with station pickup. Resolve €80 residual on Twin Peaks. Deduplicate Vasco essay blocks.</p>",
+      "guidelines_html": "<ul><li>Sintra-start benefit first.</li><li>One from-€ per card.</li><li>Landmark names in meta (National Palace, Pena, Regaleira).</li></ul>"
+    },
+    "/intv": {
+      "analysis_html": "<p><b>INTV / videos (re-audit).</b> Secondary content. Must not compete with book path. Frame as story depth after trust is earned; link back to tours/contact. Avoid “AI lab” as lead identity.</p>",
+      "guidelines_html": "<ul><li>Short intro + embed list.</li><li>CTA back to tours or WhatsApp.</li><li>No claim that videos replace a private guide day.</li></ul>"
+    },
+    "/reviews": {
+      "analysis_html": "<p><b>Reviews (re-audit).</b> Trust page is commercially critical. Prefer real guest quotes with language/context; avoid empty star chrome. Link to Facebook/Google when live. Multilingual quotes OK with short EN gloss if needed.</p>",
+      "guidelines_html": "<ul><li>Quote · guest type · channel.</li><li>3–6 strong quotes beat a wall of text.</li><li>CTA: message us to plan your day.</li></ul>"
+    },
+    "/vasco-da-lama": {
+      "analysis_html": "<p><b>Vasco / Goodfoot (re-audit).</b> Brand-face page. Separate “who guides you” from “what Goodfoot is” and liability boundaries. CAPS regenerative slogans need plain English. Do not oversell park authority.</p>",
+      "guidelines_html": "<ul><li>Bio: languages, private-day craft, corridor expertise.</li><li>Goodfoot: optional time-share help; honest limits.</li><li>CTA to contact, not vague explore.</li></ul>"
+    },
+    "/privacy": {
+      "analysis_html": "<p><b>Privacy (re-audit).</b> Compliance gap if body empty or stub. Needs controller identity, data used (form/WhatsApp), retention, rights, contact. Draft below is operational — client/counsel should confirm.</p>",
+      "guidelines_html": "<ul><li>Plain language.</li><li>Form + messaging data only for lead handling.</li><li>No third-country transfer claims unless true.</li></ul>"
+    }
+  },
+  "sections": {
+    "home.meta.description": {
+      "content_interpretation": "Live meta already states private Sintra tours + story-led + optional regeneration — good SEO base. Keep aligned with hero; avoid stuffing costume keywords.",
+      "content_suggestion": "Private Sintra and coastal day trips from Lisbon or Sintra — your group only, story-led guiding, optional Goodfoot park-care."
+    },
+    "home.hero.h1": {
+      "content_interpretation": "Live H1 “EASY SINTRA” is generic OTA language; does not signal private day or guide craft. Weak brand entry.",
+      "content_suggestion": "Private Sintra days, told properly"
+    },
+    "home.hero.subhead": {
+      "content_interpretation": "“ALL ABOUT VISITING PARADISE” is ALL CAPS cliché; no private/flexible promise.",
+      "content_suggestion": "Your pace from Lisbon or Sintra — history, legend, and landscape without the group-bus rush."
+    },
+    "home.hero.cta": {
+      "content_interpretation": "Bare “Explore” is vague; should route to tours or contact.",
+      "content_suggestion": "Explore tours"
+    },
+    "home.hero.body": {
+      "content_interpretation": "Live body is a concatenated dump: EASY SINTRA, paradise, sacred mountain fog metaphor, then duplicate good/excellent guides claim (CAPS + lowercase typo versions). Unreadable; multiple CTAs implied.",
+      "content_suggestion": "Let us take you into Sintra’s mountain with a private guide who connects history, legend, and place — so the day makes sense, not only the photos. One group: yours."
+    },
+    "home.hero.claim": {
+      "content_interpretation": "CAPS claim with typographic error MAKE´S; theatrical boast without private-day frame. Duplicate of lowercase claim block.",
+      "content_suggestion": "There are good guides. There are excellent guides. Invisible City Tours treats guiding as a craft."
+    },
+    "home.hero.claim_dup": {
+      "content_interpretation": "Lowercase duplicate of the craft claim with typo “ecxellent”. Should not appear twice on Home; prefer single claim or remove this block.",
+      "content_suggestion": ""
+    },
+    "home.block.masters_h2": {
+      "content_interpretation": "ALL CAPS “ENTERTAINED BY MASTERS” sells theatre-first; peers win on care + private logistics. Soften to storytelling craft.",
+      "content_suggestion": "Storytelling that earns the landscape"
+    },
+    "home.goodfoot.h2_follow": {
+      "content_interpretation": "Fragment “FOLOW” is a truncated typo of Follow; broken heading.",
+      "content_suggestion": "Follow the green"
+    },
+    "home.goodfoot.body": {
+      "content_interpretation": "ALL CAPS Goodfoot blurb with FOLOW/GOOFOOT/REGENARATION typos. Idea (0–50% time for park care) is unique — must be readable and humble about limits.",
+      "content_suggestion": "Goodfoot days follow chosen landscapes in Sintra Natural Park. You can keep a classic sightseeing pace, or dedicate part of the day — up to about half the tour time — to light, guided care that leaves the park better than we found it."
+    },
+    "home.goodfoot.h2_leave": {
+      "content_interpretation": "Duplicates regenerative CAPS heading “TOTTALY REGENERATIVE” (typo). Should be a clear benefit line.",
+      "content_suggestion": "Leave the park better than you found it"
+    },
+    "home.gourmet": {
+      "content_interpretation": "Same “TOTTALY REGENERATIVE” CAPS/typo reused for gourmet — confuses food upgrade with park care.",
+      "content_suggestion": "Totally Gourmet — optional food stops (ask when you plan)"
+    },
+    "home.cta_row": {
+      "content_interpretation": "Live text collapsed to “FROM” — useless CTA row; guests need named packages or contact path.",
+      "content_suggestion": "Classic full day · Shorter day · Message to plan"
+    },
+    "home.promo.br": {
+      "content_interpretation": "Brazilian Portuguese R$200 marketplace promo — wrong market, wrong currency, destroys EU private-tour trust. Remove or replace with EUR pack note.",
+      "content_suggestion": "Want a multi-stop day (coast + Sintra)? Message us with your dates and group size."
+    },
+    "home.bio_ctas": {
+      "content_interpretation": "Label is only “VASCO DA LAMA” with no action; should deep-link bio + Goodfoot.",
+      "content_suggestion": "Meet Vasco · How Goodfoot works"
+    },
+    "global.footer.about": {
+      "content_interpretation": "Footer about is a messy run-on: ABOUT US, solo ops, CONTACT US, whatsapp, email glued, PT “Siga-nos”. Needs short EN about + clean contacts.",
+      "content_suggestion": "Invisible City Tours is a small, guide-led company. Vasco da Lama hosts the tours in person and produces the films.\n\nWhatsApp / phone: +351 967 761 674\nEmail: saintvasco@gmail.com"
+    },
+    "global.footer.follow": {
+      "content_interpretation": "Live scrape shows “ABOUT US” again — social heading broken / wrong node. Should be Follow us + real profile labels only.",
+      "content_suggestion": "Follow us"
+    },
+    "global.footer.whatsapp": {
+      "content_interpretation": "WhatsApp control scraped as ABOUT US — wrong binding or chrome. Must read as WhatsApp with intent to chat.",
+      "content_suggestion": "WhatsApp us"
+    },
+    "global.footer.odoo_chrome": {
+      "content_interpretation": "Platform leftover (“ABOUT US” / powered-by style chrome). Not guest content — remove or hide in website footer template.",
+      "content_suggestion": ""
+    },
+    "contact.meta.description": {
+      "content_interpretation": "Meta not guest-helpful / opaque in matrix. Need clear contact purpose for SERP.",
+      "content_suggestion": "Contact Invisible City Tours — WhatsApp, phone, or form to plan a private Sintra and coast day."
+    },
+    "contact.hero.h1": {
+      "content_interpretation": "Heading may be PT or generic; page must read as Contact in EN.",
+      "content_suggestion": "Contact"
+    },
+    "contact.intro": {
+      "content_interpretation": "Intro should set manual scheduling expectation and response path.",
+      "content_suggestion": "Tell us your dates, group size, and whether you prefer to start in Lisbon or Sintra. We reply by WhatsApp or email and plan the day with you — no anonymous group bus."
+    },
+    "contact.form.title": {
+      "content_interpretation": "Form title should be EN and action-oriented.",
+      "content_suggestion": "Send a message"
+    },
+    "contact.form.labels": {
+      "content_interpretation": "Mixed PT/EN labels confuse international guests.",
+      "content_suggestion": "Name · Email · Phone (optional) · Message"
+    },
+    "contact.form.submit": {
+      "content_interpretation": "Submit CTA should not imply instant booking confirmation.",
+      "content_suggestion": "Send message"
+    },
+    "contact.form.success": {
+      "content_interpretation": "Success state must set expectation for human reply.",
+      "content_suggestion": "Thanks — we received your message. Vasco will reply by WhatsApp or email to shape the day with you."
+    },
+    "tours_lisbon.meta.description": {
+      "content_interpretation": "Meta should name private tours from Lisbon with coast/Sintra landmarks (Mr. Local style).",
+      "content_suggestion": "Private day trips from Lisbon: Cascais coast, Cabo da Roca, and Sintra palace parks — your group only."
+    },
+    "tours_lisbon.hero.h1": {
+      "content_interpretation": "H1 should match menu and search intent.",
+      "content_suggestion": "Tours from Lisbon"
+    },
+    "tours_lisbon.hero.intro": {
+      "content_interpretation": "Intro must state private guide, pickup, Moon variants, ticket honesty.",
+      "content_suggestion": "Private days that leave Lisbon for the coast and Sintra mountain. One guide, your stops, your pace. Full Moon returns to Lisbon; Waning Moon ends at Sintra station."
+    },
+    "tours_sintra.meta.description": {
+      "content_interpretation": "Meta should emphasize Sintra-start + landmarks.",
+      "content_suggestion": "Private tours starting in Sintra — National Palace, Pena, Regaleira, and Goodfoot half-days with a local guide."
+    },
+    "tours_sintra.hero.h1": {
+      "content_interpretation": "Clear hub title.",
+      "content_suggestion": "Tours from Sintra"
+    },
+    "tours_sintra.hero.intro": {
+      "content_interpretation": "Differentiate from Lisbon-start: station pickup, less coast transit.",
+      "content_suggestion": "Already in Sintra or arriving by train? Start locally and spend the hours on palaces, parks, and stories — not on a crowded bus itinerary."
+    },
+    "intv.meta.description": {
+      "content_interpretation": "Secondary video page — meta should not outrank tours.",
+      "content_suggestion": "Films and interviews from Invisible City Tours — story depth behind our private Sintra days."
+    },
+    "intv.hero.h1": {
+      "content_interpretation": "Simple EN title.",
+      "content_suggestion": "Films & interviews"
+    },
+    "intv.intro": {
+      "content_interpretation": "Frame as optional depth; CTA back to planning.",
+      "content_suggestion": "Short films and conversations for guests who want more context before or after the day. Ready to plan? Message us with your dates."
+    },
+    "intv.list": {
+      "content_interpretation": "List should stay scannable; avoid lab/AI lead.",
+      "content_suggestion": "Watch the latest pieces below, then return to Tours or Contact to shape your day."
+    },
+    "intv.cta": {
+      "content_interpretation": "CTA to contact/tours.",
+      "content_suggestion": "Plan a private day"
+    },
+    "reviews.meta.description": {
+      "content_interpretation": "Trust SERP snippet.",
+      "content_suggestion": "Guest reviews of Invisible City Tours — private Sintra and coast days with Vasco da Lama."
+    },
+    "reviews.hero.h1": {
+      "content_interpretation": "Clear title.",
+      "content_suggestion": "Guest reviews"
+    },
+    "reviews.intro": {
+      "content_interpretation": "Invite trust without fake urgency.",
+      "content_suggestion": "What guests say about pace, storytelling, and a day that felt private — not packaged."
+    },
+    "reviews.quotes": {
+      "content_interpretation": "Keep real quotes; structure quote + context. If live body is thin, prompt operator to paste FB/OTA consented quotes.",
+      "content_suggestion": "“[Paste 3–6 best consented quotes here — guest first name or initial, language, channel].”"
+    },
+    "reviews.cta": {
+      "content_interpretation": "Convert trust to lead.",
+      "content_suggestion": "Message us to plan your day"
+    },
+    "vasco.meta.description": {
+      "content_interpretation": "Bio + Goodfoot landing meta.",
+      "content_suggestion": "Meet Vasco da Lama — private guide for Sintra and the Lisbon coast — and optional Goodfoot park-care days."
+    },
+    "vasco.hero.h1": {
+      "content_interpretation": "Person-first title.",
+      "content_suggestion": "Vasco da Lama"
+    },
+    "vasco.bio": {
+      "content_interpretation": "Bio should languages + private craft + corridor; not costume-only.",
+      "content_suggestion": "Vasco guides private days across Lisbon, Cascais, Cabo da Roca, and Sintra. Expect flexible routing, multilingual storytelling, and a pace built around your group — not a script fixed for forty strangers."
+    },
+    "vasco.goodfoot.h2": {
+      "content_interpretation": "Separate Goodfoot section heading, no CAPS typos.",
+      "content_suggestion": "Goodfoot — optional park care"
+    },
+    "vasco.goodfoot.body": {
+      "content_interpretation": "Honest optional upgrade; no false authority over the park.",
+      "content_suggestion": "On selected days you can dedicate part of the tour to simple, guided care in chosen landscapes of Sintra Natural Park. It is optional, scaled to your energy, and never a substitute for official park rules or ticketed monument visits."
+    },
+    "vasco.cta": {
+      "content_interpretation": "Contact CTA.",
+      "content_suggestion": "Talk to Vasco on WhatsApp"
+    },
+    "privacy.meta.description": {
+      "content_interpretation": "Compliance meta.",
+      "content_suggestion": "Privacy notice for invisiblecity.site — how Invisible City Tours handles contact and message data."
+    },
+    "privacy.hero.h1": {
+      "content_interpretation": "Standard title.",
+      "content_suggestion": "Privacy"
+    },
+    "privacy.body": {
+      "content_interpretation": "Live policy body was empty/stub — legal risk. Provide operational draft for form/WhatsApp leads; counsel should confirm controller details.",
+      "content_suggestion": "Who we are\nInvisible City Tours (operator: Vasco da Lama) runs the website invisiblecity.site to present private tours and receive enquiries.\n\nWhat we collect\nWhen you use the contact form or message us (WhatsApp/email/phone), we process the details you send: name, contact details, and message content, plus standard technical logs needed to operate the site.\n\nWhy\nWe use this information only to answer you, plan a possible tour, and improve basic site reliability. We do not sell your data.\n\nHow long\nEnquiry data is kept only as long as needed to handle your request and any follow-up you start, unless a longer period is required by law.\n\nYour rights\nYou may ask for access, correction, or deletion of your enquiry data, or object to certain processing, by contacting us at saintvasco@gmail.com or +351 967 761 674.\n\nThis draft is for brochure-site operations; confirm final wording with your advisor if needed."
+    },
+    "contact.h1": {
+      "content_interpretation": "Heading is weak or CAPS-heavy on live site. Role=h1.",
+      "content_suggestion": "Contact Us"
+    },
+    "contact.form.cta": {
+      "content_interpretation": "CTA must name the next step (tours, WhatsApp, form) — not a bare fragment.",
+      "content_suggestion": "Message us"
+    },
+    "contact.trust.h2": {
+      "content_interpretation": "Heading is weak or CAPS-heavy on live site. Role=h2.",
+      "content_suggestion": "Over 100.000 Tourists From Over 100 Countries Have Trusted Invisiblecity Tours"
+    },
+    "contact.help": {
+      "content_interpretation": "Re-checked against live fact. Prior suggestion still directionally right; tighten for plain EN and private-day frame. Live: 'NEED HELP ONCE VISITING SINTRA?'",
+      "content_suggestion": "Need help visiting Sintra? Make the day easier. Watch our videos."
+    },
+    "contact.topics": {
+      "content_interpretation": "Heading is weak or CAPS-heavy on live site. Role=h3.",
+      "content_suggestion": "Make your life easier Watch our videos"
+    },
+    "lisbon.cta": {
+      "content_interpretation": "Replace fake BOOK NOW.",
+      "content_suggestion": "Message WhatsApp to check dates"
+    },
+    "lisbon.custom": {
+      "content_interpretation": "Custom + Goodfoot + Gourmet.",
+      "content_suggestion": "Prefer a custom day, Goodfoot time, or Gourmet stops? Tell us your dates, group size, and must-sees."
+    },
+    "lisbon.short.price": {
+      "content_interpretation": "Live €120/€140 min 2.",
+      "content_suggestion": "From €120 / adult (Waning Moon) · from €140 / adult (Full Moon) · minimum 2 guests"
+    },
+    "lisbon.short.name": {
+      "content_interpretation": "6h short package.",
+      "content_suggestion": "Invisible Classic Short (6 hours)"
+    },
+    "lisbon.grand.price": {
+      "content_interpretation": "Live premium €190/€220.",
+      "content_suggestion": "From €190 / adult (Waning Moon) · from €220 / adult (Full Moon) — one attraction entry included"
+    },
+    "lisbon.grand.name": {
+      "content_interpretation": "INTV Grand with Vasco interior.",
+      "content_suggestion": "INTV Grand Tour — guided inside with Vasco"
+    },
+    "lisbon.classic.stops": {
+      "content_interpretation": "Live stop spine with palace choice.",
+      "content_suggestion": "Boca do Inferno · Cabo da Roca · Sintra centre · lunch stop · one palace park (Pena, Regaleira, Monserrate, or Moorish Castle)"
+    },
+    "lisbon.classic.price": {
+      "content_interpretation": "Live €150/€180 supersedes resume.",
+      "content_suggestion": "From €150 / adult (Waning Moon) · from €180 / adult (Full Moon)"
+    },
+    "lisbon.classic.duration": {
+      "content_interpretation": "Live 8–9h / 5 stops.",
+      "content_suggestion": "8–9 hours · about 5 stops"
+    },
+    "lisbon.classic.name": {
+      "content_interpretation": "Live product name with full-day subtitle.",
+      "content_suggestion": "Invisible Classic Grand Tour — coast, Cabo da Roca & palace park"
+    },
+    "lisbon.intro": {
+      "content_interpretation": "Live INTV initiation CAPS intro fails conversion.",
+      "content_suggestion": "Private days from your Lisbon or Cascais stay along the coast into Sintra — one guide, your pace, your choice of palace park."
+    },
+    "lisbon.h1": {
+      "content_interpretation": "Hub H1; live was ALL CAPS TOURS FROM LISBON / slogan noise.",
+      "content_suggestion": "Tours from Lisbon"
+    },
+    "lisbon.meta.description": {
+      "content_interpretation": "SERP/share meta for Lisbon hub.",
+      "content_suggestion": "Private Sintra day trips from Lisbon — Cascais coast, Cabo da Roca, Pena or Regaleira park, your group only."
+    },
+    "sintra.cta": {
+      "content_interpretation": "Phase-1 CTA.",
+      "content_suggestion": "Message us to plan a Sintra-start day"
+    },
+    "sintra.goodfoot": {
+      "content_interpretation": "Goodfoot plain English.",
+      "content_suggestion": "On Goodfoot options, part of your day can support simple guided care in Sintra Natural Park — agreed in advance, optional, honest limits."
+    },
+    "sintra.b5.price": {
+      "content_interpretation": "Live €170.",
+      "content_suggestion": "From €170 / adult · panoramic + guided visit inside one chosen attraction"
+    },
+    "sintra.b5.name": {
+      "content_interpretation": "À la carte heading.",
+      "content_suggestion": "À la carte Sintra circuit (~4h)"
+    },
+    "sintra.palace.price": {
+      "content_interpretation": "Live €100 Goodfoot.",
+      "content_suggestion": "From €100 / adult · about 4 hours plus agreed Goodfoot time · one attraction entry"
+    },
+    "sintra.palace.name": {
+      "content_interpretation": "Goodfoot product heading.",
+      "content_suggestion": "Goodfoot tour — palace entry and park-care time"
+    },
+    "sintra.b1.price": {
+      "content_interpretation": "Live primary €150; ignore stale €80 until client confirms.",
+      "content_suggestion": "From €150 / adult (Sintra start) — panoramic circuit + National Palace with Vasco"
+    },
+    "sintra.b1.name": {
+      "content_interpretation": "Twin Peaks / National Palace short.",
+      "content_suggestion": "Twin Peaks special — panoramic + National Palace (~4h)"
+    },
+    "sintra.intro": {
+      "content_interpretation": "Need station-start job-to-be-done.",
+      "content_suggestion": "Already in Sintra? Start at the station and spend your hours on palaces, parks, and viewpoints — private, not a packed coach."
+    },
+    "sintra.h1": {
+      "content_interpretation": "Live magic slogan is weak hub H1.",
+      "content_suggestion": "Tours from Sintra"
+    },
+    "sintra.meta.description": {
+      "content_interpretation": "SERP meta for Sintra hub.",
+      "content_suggestion": "Private Sintra tours from the station — National Palace, Pena, Regaleira, and Goodfoot options with a local guide."
+    },
+    "intv.cta_contact": {
+      "content_interpretation": "CTA must name the next step (tours, WhatsApp, form) — not a bare fragment.",
+      "content_suggestion": "Explore tours"
+    },
+    "intv.cta_tours": {
+      "content_interpretation": "CTA must name the next step (tours, WhatsApp, form) — not a bare fragment.",
+      "content_suggestion": "Explore tours"
+    },
+    "intv.h1": {
+      "content_interpretation": "Heading is weak or CAPS-heavy on live site. Role=h1.",
+      "content_suggestion": "100 Curiosities About Sintra"
+    },
+    "reviews.source_note": {
+      "content_interpretation": "Re-checked against live fact. Prior suggestion still directionally right; tighten for plain EN and private-day frame. Live: 'More reviews on Facebook'",
+      "content_suggestion": "Read more on our Facebook page — and ask us how to leave a Google review after your tour."
+    },
+    "reviews.h1": {
+      "content_interpretation": "Heading is weak or CAPS-heavy on live site. Role=h1.",
+      "content_suggestion": "Imaculate Review"
+    },
+    "vasco.goodfoot": {
+      "content_interpretation": "Re-checked against live fact. Prior suggestion still directionally right; tighten for plain EN and private-day frame. Live: 'WHAT IS REGENARATIVE TOURISM?'",
+      "content_suggestion": "On Goodfoot options, part of your day can support care for Sintra Natural Park — we agree the share in advance, from a short contribution up to a larger part of the itinerary."
+    },
+    "vasco.subhead": {
+      "content_interpretation": "Re-checked against live fact. Prior suggestion still directionally right; tighten for plain EN and private-day frame. Live: 'SOME CROSS THE SEA POR PEPPER AND GOLD'",
+      "content_suggestion": "Guide, storyteller, and the person behind Goodfoot"
+    },
+    "vasco.h1": {
+      "content_interpretation": "Heading is weak or CAPS-heavy on live site. Role=h1.",
+      "content_suggestion": "Vasco Da Lama"
+    },
+    "privacy.h1": {
+      "content_interpretation": "Heading is weak or CAPS-heavy on live site. Role=h1.",
+      "content_suggestion": "Privacy Policy"
+    }
+  },
+  "reset_status_to_pending": true,
+  "clear_final_on_reset": false,
+  "note": "Website analysis refresh 2026-11-26 base + 2026-12-01 tour hub live prices and Mr. Local castle/Pena pattern (interpretations + suggestions). Tour sections prefer live public € over resume."
+}

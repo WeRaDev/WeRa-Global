@@ -13,6 +13,14 @@ class CopywritingWebsite(models.Model):
     website_id = fields.Many2one("website", string="Odoo Website")
     base_url = fields.Char(string="Public Base URL", help="e.g. https://www.invisiblecity.site")
     executive_summary = fields.Html(string="Executive Summary")
+    auto_apply_on_decide = fields.Boolean(
+        string="Auto-apply on Accept/Edit",
+        default=True,
+        help="When an operator accepts or saves an edit in the Matrix Bot/session, "
+        "immediately apply that section to the live site if it is Tier A/B "
+        "(unique dom_id / meta field). Checklist rows stay manual. "
+        "Still gated by system parameter inteligente_content_matrix.auto_apply_enabled.",
+    )
     active = fields.Boolean(default=True)
     page_ids = fields.One2many("copywriting.page", "website_id", string="Pages")
     page_count = fields.Integer(compute="_compute_counts")

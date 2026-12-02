@@ -1,0 +1,457 @@
+{
+  "version": "p0-complete-2026-11-27",
+  "policy": "unique dom_id Tier-B; chrome inventory; accept auto-apply",
+  "locations": {
+    "global.nav.primary": {
+      "dom_id": "global-main-nav",
+      "apply_method": "manual_checklist",
+      "page": "/",
+      "name": "Main navigation labels"
+    },
+    "global.header.brand": {
+      "dom_id": "global-header-brand",
+      "apply_method": "manual_checklist",
+      "page": "/",
+      "name": "Header brand"
+    },
+    "global.header.contact": {
+      "dom_id": "global-header-contact",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Header Contact CTA"
+    },
+    "home.bio_ctas": {
+      "dom_id": "home-bio-ctas",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Bio CTAs"
+    },
+    "home.promo.br": {
+      "dom_id": "home-book-band",
+      "apply_method": "manual_checklist",
+      "page": "/",
+      "name": "Wrong locale promo"
+    },
+    "home.cta_row": {
+      "dom_id": "home-tours",
+      "apply_method": "manual_checklist",
+      "page": "/",
+      "name": "Mashed CTA labels"
+    },
+    "home.gourmet": {
+      "dom_id": "home-regenerative-gourmet",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Gourmet pack"
+    },
+    "home.goodfoot.h2_leave": {
+      "dom_id": "home-regenerative-leave",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Leave the park"
+    },
+    "home.goodfoot.body": {
+      "dom_id": "home-goodfoot-body",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Goodfoot body"
+    },
+    "global.lang.selector": {
+      "dom_id": "global-lang-selector",
+      "apply_method": "manual_checklist",
+      "page": "/",
+      "name": "Language selector"
+    },
+    "home.goodfoot.h2_follow": {
+      "dom_id": "home-goodfoot-h2",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Follow the green"
+    },
+    "home.block.masters_h2": {
+      "dom_id": "home-masters",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Masters heading"
+    },
+    "home.hero.claim_dup": {
+      "dom_id": "home-hero-claim-dup",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Guide craft claim duplicate"
+    },
+    "home.hero.claim": {
+      "dom_id": "home-hero-claim",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Guide craft claim"
+    },
+    "home.hero.body": {
+      "dom_id": "home-hero-body",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Hero body"
+    },
+    "home.hero.cta": {
+      "dom_id": "home-hero-cta",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Hero CTA"
+    },
+    "home.hero.subhead": {
+      "dom_id": "home-hero-subhead",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Hero subhead"
+    },
+    "home.hero.h1": {
+      "dom_id": "home-hero-h1",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Hero title"
+    },
+    "home.meta.description": {
+      "dom_id": "",
+      "apply_method": "website_page_field",
+      "page": "/",
+      "name": "Meta description"
+    },
+    "global.footer.about": {
+      "dom_id": "global-footer-about",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Footer about"
+    },
+    "global.footer.contact": {
+      "dom_id": "global-footer-contact",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Footer contact block"
+    },
+    "global.footer.whatsapp": {
+      "dom_id": "global-footer-whatsapp",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Footer WhatsApp link"
+    },
+    "global.footer.follow": {
+      "dom_id": "global-footer-follow",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Footer social / follow"
+    },
+    "global.footer.odoo_chrome": {
+      "dom_id": "global-footer-odoo",
+      "apply_method": "none",
+      "page": "/",
+      "name": "Odoo free website chrome"
+    },
+    "global.footer.copyright": {
+      "dom_id": "global-footer-copyright",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/",
+      "name": "Footer copyright"
+    },
+    "contact.h1": {
+      "dom_id": "contact-hero-h1",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/contactus",
+      "name": "Contact H1"
+    },
+    "contact.meta.description": {
+      "dom_id": "",
+      "apply_method": "website_page_field",
+      "page": "/contactus",
+      "name": "Meta description"
+    },
+    "contact.intro": {
+      "dom_id": "contact-hero-intro",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/contactus",
+      "name": "Contact intro"
+    },
+    "contact.form.cta": {
+      "dom_id": "contact-form-cta",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/contactus",
+      "name": "Form submit"
+    },
+    "contact.trust.h2": {
+      "dom_id": "contact-trust-h2",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/contactus",
+      "name": "Trust headline"
+    },
+    "contact.help": {
+      "dom_id": "contact-help-body",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/contactus",
+      "name": "Help + videos"
+    },
+    "contact.topics": {
+      "dom_id": "contact-help-topics",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/contactus",
+      "name": "Video topics"
+    },
+    "lisbon.cta": {
+      "dom_id": "lisbon-hero-cta",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Primary CTA"
+    },
+    "lisbon.custom": {
+      "dom_id": "lisbon-hero-custom",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Custom request"
+    },
+    "lisbon.short.price": {
+      "dom_id": "lisbon-short-price",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Short price"
+    },
+    "lisbon.short.name": {
+      "dom_id": "lisbon-short-name",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Short package"
+    },
+    "lisbon.grand.price": {
+      "dom_id": "lisbon-grand-price",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Grand price"
+    },
+    "lisbon.grand.name": {
+      "dom_id": "lisbon-grand-name",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Grand with palace name"
+    },
+    "lisbon.classic.stops": {
+      "dom_id": "lisbon-classic-stops",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Classic stops"
+    },
+    "lisbon.classic.price": {
+      "dom_id": "lisbon-classic-price",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Classic price band"
+    },
+    "lisbon.classic.duration": {
+      "dom_id": "lisbon-classic-duration",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Classic duration"
+    },
+    "lisbon.classic.name": {
+      "dom_id": "lisbon-classic-name",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Classic package name"
+    },
+    "lisbon.intro": {
+      "dom_id": "lisbon-hero-intro",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Intro body"
+    },
+    "lisbon.h1": {
+      "dom_id": "lisbon-hero-h1",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-lisbon",
+      "name": "Page H1"
+    },
+    "lisbon.meta.description": {
+      "dom_id": "",
+      "apply_method": "website_page_field",
+      "page": "/tours-from-lisbon",
+      "name": "Meta description"
+    },
+    "sintra.cta": {
+      "dom_id": "sintra-cta",
+      "apply_method": "manual_checklist",
+      "page": "/tours-from-sintra",
+      "name": "CTA"
+    },
+    "sintra.goodfoot": {
+      "dom_id": "sintra-goodfoot-body",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-sintra",
+      "name": "Goodfoot from Sintra"
+    },
+    "sintra.b5.price": {
+      "dom_id": "sintra-b5-price",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-sintra",
+      "name": "B5 price"
+    },
+    "sintra.b5.name": {
+      "dom_id": "sintra-b5-name",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-sintra",
+      "name": "Panoramic park"
+    },
+    "sintra.palace.price": {
+      "dom_id": "sintra-palace-price",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-sintra",
+      "name": "Palace specials price"
+    },
+    "sintra.palace.name": {
+      "dom_id": "sintra-palace-name",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-sintra",
+      "name": "Palace specials"
+    },
+    "sintra.b1.price": {
+      "dom_id": "sintra-b1-price",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-sintra",
+      "name": "B1 price"
+    },
+    "sintra.b1.name": {
+      "dom_id": "sintra-b1-name",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-sintra",
+      "name": "B1 Twin Peaks / National"
+    },
+    "sintra.intro": {
+      "dom_id": "sintra-hero-intro",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-sintra",
+      "name": "Intro"
+    },
+    "sintra.h1": {
+      "dom_id": "sintra-hero-h1",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/tours-from-sintra",
+      "name": "Page H1"
+    },
+    "sintra.meta.description": {
+      "dom_id": "",
+      "apply_method": "website_page_field",
+      "page": "/tours-from-sintra",
+      "name": "Meta description"
+    },
+    "intv.cta_contact": {
+      "dom_id": "intv-cta-contact",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/intv",
+      "name": "CTA contact"
+    },
+    "intv.cta_tours": {
+      "dom_id": "intv-cta-tours",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/intv",
+      "name": "CTA to tours"
+    },
+    "intv.intro": {
+      "dom_id": "intv-hero-p",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/intv",
+      "name": "Intro"
+    },
+    "intv.h1": {
+      "dom_id": "intv-hero-h1",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/intv",
+      "name": "H1"
+    },
+    "intv.meta.description": {
+      "dom_id": "",
+      "apply_method": "website_page_field",
+      "page": "/intv",
+      "name": "Meta description"
+    },
+    "reviews.source_note": {
+      "dom_id": "reviews-sources",
+      "apply_method": "manual_checklist",
+      "page": "/reviews",
+      "name": "Source note"
+    },
+    "reviews.cta": {
+      "dom_id": "reviews-cta-a",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/reviews",
+      "name": "CTA after proof"
+    },
+    "reviews.intro": {
+      "dom_id": "reviews-hero-p",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/reviews",
+      "name": "Intro"
+    },
+    "reviews.h1": {
+      "dom_id": "reviews-hero-h1",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/reviews",
+      "name": "H1"
+    },
+    "reviews.meta.description": {
+      "dom_id": "",
+      "apply_method": "website_page_field",
+      "page": "/reviews",
+      "name": "Meta description"
+    },
+    "vasco.cta": {
+      "dom_id": "vasco-cta-link",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/vasco-da-lama",
+      "name": "CTA"
+    },
+    "vasco.goodfoot": {
+      "dom_id": "vasco-goodfoot-body",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/vasco-da-lama",
+      "name": "Goodfoot explanation"
+    },
+    "vasco.bio": {
+      "dom_id": "vasco-hero-bio",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/vasco-da-lama",
+      "name": "Bio"
+    },
+    "vasco.subhead": {
+      "dom_id": "vasco-hero-subhead",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/vasco-da-lama",
+      "name": "Subhead"
+    },
+    "vasco.h1": {
+      "dom_id": "vasco-hero-h1",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/vasco-da-lama",
+      "name": "H1"
+    },
+    "vasco.meta.description": {
+      "dom_id": "",
+      "apply_method": "website_page_field",
+      "page": "/vasco-da-lama",
+      "name": "Meta description"
+    },
+    "privacy.meta.description": {
+      "dom_id": "",
+      "apply_method": "website_page_field",
+      "page": "/privacy",
+      "name": "Meta description"
+    },
+    "privacy.h1": {
+      "dom_id": "privacy-body-h1",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/privacy",
+      "name": "Privacy H1"
+    },
+    "privacy.body": {
+      "dom_id": "privacy-body-text",
+      "apply_method": "ir_ui_view_replace",
+      "page": "/privacy",
+      "name": "Privacy body"
+    }
+  },
+  "remaining_shared": {}
+}

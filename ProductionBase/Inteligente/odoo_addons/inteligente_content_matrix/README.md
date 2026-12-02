@@ -7,9 +7,9 @@ Operator guide: `docs/content-matrix-operator-guide.md`
 DOM map: `docs/incity-dom-anchor-map.md`  
 Backlog: HC-024
 
-Phases shipped: **P0–P4** + **Discuss Matrix Bot** (auth operators, combined section cards, Website Edit deep-links + iframe scroll, `dom_id`)
+Phases shipped: **P0–P4** + **Discuss Matrix Bot** + **Apply Tier A/B** (meta fields + `#dom_id` view text replace, dry-run diffs)
 
-Version: **19.0.1.7.2**
+Version: **19.0.1.8.0**
 
 ### Discuss Matrix Bot
 - Internal user + partner **Content Matrix Bot** (`im_status=bot`) so Discuss can list the bot

@@ -71,6 +71,25 @@ class CopywritingSession(models.Model):
         index=True,
         help="Optional Discuss channel bound to this review (Matrix Bot).",
     )
+    auto_apply_on_decide = fields.Boolean(
+        string="Auto-apply on Accept/Edit",
+        default=True,
+        help="Override: when set, Accept/Edit writes Tier A/B finals to the live site "
+        "immediately (uses website default when left as-is after create).",
+    )
+    last_auto_apply_note = fields.Text(string="Last auto-apply", readonly=True)
+    refresh_matrix_on_start = fields.Boolean(
+        string="Refresh facts from live site on Start",
+        default=True,
+        help="When starting a draft session, fetch public pages and update "
+        "section content_current (4.1 Fact) for scoped sections. "
+        "Does not change finals, suggestions, or status.",
+    )
+    last_matrix_refresh_note = fields.Text(
+        string="Last matrix refresh",
+        readonly=True,
+        help="Summary of the most recent live fact refresh for this session.",
+    )
 
     # UI helpers
     executive_summary = fields.Html(
@@ -272,7 +291,8 @@ class CopywritingSession(models.Model):
                 parts.append(
                     "<p><b>No open sections on this page</b> "
                     "(all are approved, updated, or skipped). "
-                    "Choose another page, or finish the session.</p>"
+                    "Choose <b>Redo this page</b> to reopen them, "
+                    "pick another page, or finish.</p>"
                 )
             if page and page.analysis_html:
                 import re as _re
@@ -298,7 +318,8 @@ class CopywritingSession(models.Model):
             parts.append(
                 "<p><b>%s is complete for this session</b> "
                 "(no pending sections left on it).</p>"
-                "<p>Choose another page with open work, or finish.</p>"
+                "<p>Choose <b>Redo this page</b> to reopen sections, "
+                "pick another page, or finish.</p>"
                 % label
             )
         elif state == "paused":
@@ -535,12 +556,57 @@ class CopywritingSession(models.Model):
 
     # --- transitions ---
 
+    def action_refresh_matrix_facts(self):
+        """Pull live public copy into content_current for sections in scope."""
+        from .matrix_refresh import refresh_sections_from_live
+
+        for rec in self:
+            if not rec.website_id:
+                raise UserError("Set a website first.")
+            sections = rec.scoped_section_ids
+            if not sections:
+                raise UserError("No sections in session scope to refresh.")
+            stats = refresh_sections_from_live(self.env, rec.website_id, sections)
+            note = (
+                "pages=%(pages)s updated=%(u)s unchanged=%(c)s skipped=%(s)s errors=%(e)s"
+                % {
+                    "pages": stats.get("pages") or 0,
+                    "u": len(stats.get("updated") or []),
+                    "c": len(stats.get("unchanged") or []),
+                    "s": len(stats.get("skipped") or []),
+                    "e": len(stats.get("errors") or []),
+                }
+            )
+            if stats.get("updated"):
+                note += " | changed: " + ", ".join((stats["updated"] or [])[:20])
+            if stats.get("errors"):
+                note += " | errors: " + "; ".join((stats["errors"] or [])[:5])
+            rec.write({"last_matrix_refresh_note": note})
+            rec._log_event("intro", note="matrix fact refresh: %s" % note)
+            rec.message_post(
+                body=Markup(
+                    "<p><b>Matrix facts refreshed from live site</b></p><p>%s</p>"
+                    % escape(note)
+                ),
+                message_type="notification",
+                subtype_xmlid="mail.mt_note",
+            )
+            if stats.get("errors") and not stats.get("updated") and not stats.get("unchanged"):
+                raise UserError(
+                    "Could not refresh matrix from live site:\n%s"
+                    % "\n".join(stats["errors"][:5])
+                )
+        return True
+
     def action_start(self):
         for rec in self:
             if rec.state == "paused":
                 rec.action_resume()
                 continue
             rec._require_state("draft")
+            if rec.refresh_matrix_on_start:
+                # Refresh before entering intro so 4.1 facts match public site
+                rec.action_refresh_matrix_facts()
             rec.write(
                 {
                     "state": "intro",
@@ -647,6 +713,7 @@ class CopywritingSession(models.Model):
                 raise UserError("No current section.")
             sec.action_accept_suggestion()
             rec._log_event("decide", section=sec, note="accepted suggestion")
+            rec._maybe_auto_apply_current(sec)
             rec._advance_after_decide()
         return True
 
@@ -676,6 +743,7 @@ class CopywritingSession(models.Model):
             sec.action_set_final_updated()
             rec._log_event("decide", section=sec, note="edited final")
             rec.edit_mode = False
+            rec._maybe_auto_apply_current(sec)
             rec._advance_after_decide()
         return True
 
@@ -744,14 +812,112 @@ class CopywritingSession(models.Model):
         )
         self._log_event("page_done")
 
-    def action_next_page(self):
+    def _auto_apply_enabled(self):
+        self.ensure_one()
+        if self.auto_apply_on_decide is False:
+            return False
+        if self.website_id and self.auto_apply_on_decide is False:
+            return False
+        # session flag True is default; still require website flag and global param
+        if self.website_id and not self.website_id.auto_apply_on_decide:
+            return False
+        param = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param("inteligente_content_matrix.auto_apply_enabled", "True")
+        )
+        return str(param).lower() in ("1", "true", "yes", "y")
+
+    def _maybe_auto_apply_current(self, section):
+        """Apply one decided section to live site when Tier A/B and flags allow."""
+        self.ensure_one()
+        if not section or not self._auto_apply_enabled():
+            return False
+        Apply = self.env["copywriting.apply.run"]
+        try:
+            result = Apply.apply_one_section(section, execute=True)
+        except Exception as err:
+            note = "auto-apply error for %s: %s" % (section.anchor_key, err)
+            self.write({"last_auto_apply_note": note})
+            self._log_event("decide", section=section, note=note)
+            return note
+        note = "auto-apply %s: %s" % (section.anchor_key, (result or {}).get("msg") or result)
+        self.write({"last_auto_apply_note": note})
+        self._log_event("decide", section=section, note=note)
+        return note
+
+
+    def action_redo_page(self):
+        """Re-open current page for review even if all sections were closed.
+
+        Sets approved/updated/skipped sections back to pending_review.
+        Keeps fact/interpretation/suggestion/final text so operators can
+        re-accept or edit. Allowed from page_intro and page_done.
+        """
+        closed = ("approved", "updated", "skipped")
         for rec in self:
-            rec._require_state("page_done")
+            rec._require_state("page_intro", "page_done")
+            page = rec.current_page_id
+            if not page:
+                raise UserError("No page selected to redo.")
+            if page not in rec._scope_pages():
+                raise UserError("Selected page is not in session scope.")
+            sections = rec._ordered_sections_for_page(page)
+            if not sections:
+                raise UserError("This page has no sections to redo.")
+            reopened = sections.filtered(lambda s: s.status in closed)
+            for sec in reopened:
+                super(type(sec), sec).write({"status": "pending_review"})
+            page.status = "in_progress"
+            rec.write(
+                {
+                    "state": "page_intro",
+                    "current_section_id": False,
+                    "edit_mode": False,
+                    "reject_note": False,
+                }
+            )
+            note = "reopened %s section(s) on %s" % (
+                len(reopened),
+                page.name or page.url or "page",
+            )
+            rec._log_event("page_intro", note="redo page: %s" % note)
+            rec.message_post(
+                body=Markup(
+                    "<p><b>Page redo</b> — %s. Finals kept; walk sections again.</p>"
+                    % escape(note)
+                ),
+                message_type="notification",
+                subtype_xmlid="mail.mt_note",
+            )
+        return True
+
+    def action_next_page(self):
+        """Return to page picker.
+
+        Allowed from page_done and from page_intro when the current page has
+        no pending sections (bot offers Choose another page in that case).
+        """
+        for rec in self:
+            rec._require_state("page_done", "page_intro")
+            if rec.state == "page_intro":
+                page = rec.current_page_id
+                if rec._pending_sections_for_page(page):
+                    raise UserError(
+                        "This page still has open sections. "
+                        "Finish or skip them before choosing another page, "
+                        "or use Start sections."
+                    )
+                if page:
+                    page.status = "done"
+                rec._log_event("page_done", note="leave empty page_intro")
             rec.write(
                 {
                     "state": "page_select",
                     "current_page_id": False,
                     "current_section_id": False,
+                    "edit_mode": False,
+                    "reject_note": False,
                 }
             )
             rec._log_event("page_select")
@@ -759,8 +925,18 @@ class CopywritingSession(models.Model):
 
     def action_finish(self):
         for rec in self:
-            if rec.state not in ("page_done", "page_select", "intro"):
-                rec._require_state("page_done", "page_select")
+            # page_intro is valid when the bot offers Finish on an empty page
+            if rec.state not in ("page_done", "page_select", "intro", "page_intro"):
+                rec._require_state("page_done", "page_select", "intro", "page_intro")
+            if rec.state == "page_intro":
+                page = rec.current_page_id
+                if rec._pending_sections_for_page(page):
+                    raise UserError(
+                        "This page still has open sections. "
+                        "Finish or skip them before ending the session."
+                    )
+                if page:
+                    page.status = "done"
             rec.write(
                 {
                     "state": "finished",
@@ -826,6 +1002,10 @@ class CopywritingSession(models.Model):
         for vals in vals_list:
             user_id = vals.get("user_id") or self.env.user.id
             website_id = vals.get("website_id")
+            if website_id and "auto_apply_on_decide" not in vals:
+                ws = self.env["copywriting.website"].browse(website_id)
+                if ws:
+                    vals["auto_apply_on_decide"] = bool(ws.auto_apply_on_decide)
             if website_id:
                 existing = self.search(
                     [

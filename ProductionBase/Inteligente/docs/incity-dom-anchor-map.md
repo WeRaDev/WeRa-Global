@@ -55,10 +55,11 @@ Present in public layout (`#footer` / `#bottom`). Matrix rows currently seeded u
 
 | dom_id | Builder target | Matrix `anchor_key` | Role | Preview URL example |
 |--------|----------------|---------------------|------|---------------------|
-| `global-footer-about` | Footer about / company blurb column | `global.footer.about` | footer | `https://www.invisiblecity.site/#global-footer-about` (or any page + same hash) |
-| `global-footer-whatsapp` | Footer WhatsApp link/label | `global.footer.whatsapp` | cta | `…#global-footer-whatsapp` |
-| `global-footer-follow` | Footer social heading | `global.footer.follow` | nav | `…#global-footer-follow` |
-| `global-footer-odoo` | Odoo free-website chrome (remove) | `global.footer.odoo_chrome` | footer | `…#global-footer-odoo` |
+| `global-footer-about` | Left column: About heading + company blurb | `global.footer.about` | footer | `…#global-footer-about` |
+| `global-footer-contact` | Right column: Contact heading + WhatsApp/email/phone list | `global.footer.contact` | footer | `…#global-footer-contact` |
+| `global-footer-whatsapp` | WhatsApp `<a>` inside contact list | `global.footer.whatsapp` | cta | `…#global-footer-whatsapp` |
+| `global-footer-follow` | Social media block (heading + icons) | `global.footer.follow` | nav | `…#global-footer-follow` |
+| `global-footer-odoo` | Odoo free-website chrome (remove if present) | `global.footer.odoo_chrome` | footer | `…#global-footer-odoo` |
 
 If the whole footer is one section, you may set a single parent id `global-footer` on `#footer` and still keep the four logical ids on inner columns when possible. Minimum viable: **`global-footer`** on the footer structure for all four keys (shared scroll target).
 
@@ -66,7 +67,7 @@ If the whole footer is one section, you may set a single parent id `global-foote
 
 | dom_id | anchor_keys sharing it |
 |--------|------------------------|
-| `global-footer` | `global.footer.about`, `global.footer.whatsapp`, `global.footer.follow`, `global.footer.odoo_chrome` |
+| `global-footer` | parent only — prefer column ids above so matrix facts do not mix About + Contact |
 
 ---
 
@@ -111,10 +112,11 @@ Live structure (evidence): striped hero → title/masters → color tour cards �
 | `home.cta_row` | `home-tours` | `fragment` |
 | `home.promo.br` | `home-promo-popup` | `fragment` |
 | `home.bio_ctas` | `home-bio` | `fragment` |
-| `global.footer.about` | `global-footer` | `fragment` |
-| `global.footer.whatsapp` | `global-footer` | `fragment` |
-| `global.footer.follow` | `global-footer` | `fragment` |
-| `global.footer.odoo_chrome` | `global-footer` | `fragment` |
+| `global.footer.about` | `global-footer-about` | `fragment` |
+| `global.footer.contact` | `global-footer-contact` | `fragment` |
+| `global.footer.whatsapp` | `global-footer-whatsapp` | `fragment` |
+| `global.footer.follow` | `global-footer-follow` | `fragment` |
+| `global.footer.odoo_chrome` | `global-footer-odoo` | `fragment` |
 
 **Example session links**
 

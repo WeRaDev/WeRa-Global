@@ -20,7 +20,8 @@ HELP_TEXT = (
     "<code>accept</code>, <code>edit &lt;text&gt;</code>, "
     "<code>reject &lt;note&gt;</code>, <code>skip</code>, "
     "<code>pause</code>, <code>resume</code>, <code>finish</code>, "
-    "<code>preview</code>.</p>"
+    "<code>nextpage</code>, <code>redo</code>, "
+    "<code>preview</code>, <code>refresh</code>.</p>"
     "<p><b>Open in editor</b> uses Website Edit links "
     "(<code>?enable_editor=1</code> ± <code>#dom_id</code>) in the same window.</p>"
 )
@@ -201,6 +202,32 @@ class MatrixDiscussBotLogic(models.AbstractModel):
                 % (escape(url, quote=True), escape(url))
             )
             return self._with_options(body, session, user)
+        if cmd == "refresh":
+            if not session:
+                return self._with_options(
+                    "<p>No active session. Start a review first, then <code>refresh</code>.</p>",
+                    None,
+                    user,
+                    idle=True,
+                )
+            self._bind_channel(session, channel)
+            try:
+                session.action_refresh_matrix_facts()
+            except (UserError, ValidationError) as err:
+                return self._with_options(
+                    "<p><b>Refresh failed:</b> %s</p>" % escape(str(err)),
+                    session,
+                    user,
+                )
+            note = escape(session.last_matrix_refresh_note or "done")
+            return self._with_options(
+                "<p><b>Matrix facts refreshed</b> from the live site.</p>"
+                "<p style=\"color:#666;\">%s</p>"
+                "<p>Finals/suggestions unchanged. Continue the review with updated 4.1 facts.</p>"
+                % note,
+                session,
+                user,
+            )
         if cmd == "pages":
             if not session:
                 return self._with_options(
@@ -252,11 +279,17 @@ class MatrixDiscussBotLogic(models.AbstractModel):
             return self._bot_start_section_review(session, user)
         if cmd == "accept":
             session.action_accept_suggestion()
+            apply_note = session.last_auto_apply_note or ""
             # After accept, jump next section straight to combined decide card
             if session.state == "section_fact":
                 session.action_bot_open_section_review()
+            prefix = ""
+            if apply_note:
+                prefix = "<p><b>Live apply:</b> %s</p>" % escape(apply_note)
             return self._with_options(
-                session._format_step_card_html(include_preview=True), session, user
+                prefix + session._format_step_card_html(include_preview=True),
+                session,
+                user,
             )
         if cmd == "edit":
             if not arg:
@@ -271,10 +304,16 @@ class MatrixDiscussBotLogic(models.AbstractModel):
             if session.current_section_id:
                 session.current_section_id.content_final = arg
             session.action_save_edit()
+            apply_note = session.last_auto_apply_note or ""
             if session.state == "section_fact":
                 session.action_bot_open_section_review()
+            prefix = ""
+            if apply_note:
+                prefix = "<p><b>Live apply:</b> %s</p>" % escape(apply_note)
             return self._with_options(
-                session._format_step_card_html(include_preview=True), session, user
+                prefix + session._format_step_card_html(include_preview=True),
+                session,
+                user,
             )
         if cmd == "reject":
             if not arg:
@@ -332,6 +371,22 @@ class MatrixDiscussBotLogic(models.AbstractModel):
             session.action_next_page()
             return self._with_options(
                 session._format_step_card_html(include_preview=True), session, user
+            )
+        if cmd in ("redo", "redopage"):
+            page = session.current_page_id
+            label = escape(page.name or page.url or "page") if page else "page"
+            session.action_redo_page()
+            pending_n = len(session._pending_sections_for_page(session.current_page_id))
+            msg = (
+                "<p><b>Reopened %s</b> for review "
+                "(%s section(s) set back to pending). "
+                "Finals and suggestions kept.</p>"
+                % (label, pending_n)
+            )
+            return self._with_options(
+                msg + session._format_step_card_html(include_preview=True),
+                session,
+                user,
             )
 
         return self._with_options(
@@ -450,7 +505,8 @@ class MatrixDiscussBotLogic(models.AbstractModel):
             return self._with_options(
                 "<p>Page not found in scope.</p>", session, user
             )
-        if session.state == "page_done":
+        # page_done / empty page_intro → page_select, then choose
+        if session.state in ("page_done", "page_intro"):
             session.action_next_page()
         session._require_state("page_select")
         session.current_page_id = match.id
@@ -486,6 +542,7 @@ class MatrixDiscussBotLogic(models.AbstractModel):
 
         if state == "intro":
             opts.append(("next", "Continue"))
+            opts.append(("refresh", "Refresh facts from live"))
             opts.append(("pause", "Pause"))
         elif state == "page_select":
             pages = session._scope_pages()
@@ -514,6 +571,7 @@ class MatrixDiscussBotLogic(models.AbstractModel):
             if pending:
                 opts.append(("sections", "Start sections (%s open)" % len(pending)))
             else:
+                opts.append(("redo", "Redo this page"))
                 opts.append(("nextpage", "Choose another page"))
                 opts.append(("finish", "Finish session"))
             opts.append(("pause", "Pause"))
@@ -531,6 +589,7 @@ class MatrixDiscussBotLogic(models.AbstractModel):
             opts.append(("pause", "Pause"))
             # edit/reject still need free text
         elif state == "page_done":
+            opts.append(("redo", "Redo this page"))
             opts.append(("nextpage", "Choose another page"))
             opts.append(("finish", "Finish session"))
             opts.append(("pause", "Pause"))

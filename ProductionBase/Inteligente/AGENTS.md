@@ -30,3 +30,8 @@ Provider-agnostic coding/knowledge-agent instructions for `Inteligente`.
 - Never commit credentials, session files, tokens, or client documents.
 - Do not run real client-account automation without signed authorization and a DPA.
 - Treat any anti-bot bypass or unauthorized-access approach as out of scope.
+
+## Odoo custom addons (Inteligente)
+- Primary addon path: `odoo_addons/inteligente_content_matrix/` (InCity Content Matrix Studio + Discuss bot).
+- Follow skill `skills/odoo-custom-app-cost-efficient/SKILL.md` and global `odoo-custom-module-dev` for cheap delivery: location map seed SSOT, unique dom_ids, bot before heavy UI, staging filestore+stubs, gated apply.
+- Ops notes: `ops/docs/incity-*.md`.
