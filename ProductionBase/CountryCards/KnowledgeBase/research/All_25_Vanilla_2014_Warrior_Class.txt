@@ -1,0 +1,50 @@
+All **25 Vanilla (2014) Warrior Class Cards**—10 Basic and 15 Classic—re-skinned for **Russia / USSR**, leaning into Soviet historical memes, Russian internet culture, dark humor, and iconic figures while keeping the exact June 2014 mechanics intact.
+
+### Hero & Hero Power
+
+* **Hero:** **Joseph Stalin** *(or **Shirtless Putin Riding a Bear**)*
+* **Hero Power (Armor Up! — 2 Mana):** **General Winter** *(Gain 2 Armor)*
+
+---
+
+### Basic Set (10 Cards)
+
+| Cost | Original 2014 Card | Exact 2014 Effect | Russia / USSR Meme & Satire Skin | Why It Fits |
+| --- | --- | --- | --- | --- |
+| **0** | **Charge** *(June 2014)* | Give a friendly minion Charge *(+2 Attack in early beta, 0-cost Charge in 2014)*. | **"Suka Blyat" Human Wave** | Costs 0 mana because manpower is free—sends a unit sprinting straight into the meatgrinder immediately. |
+| **1** | **Execute** | Destroy a damaged enemy minion. | **KGB Visit** | The moment someone is already weakened or out of favor, they mysteriously vanish from the board. |
+| **1** | **Whirlwind** | Deal 1 damage to ALL minions. | **Chernobyl "Safety Test"** | Nobody asked for it, hits both sides of the board equally, and activates everyone's radiation/enrage triggers. |
+| **2** | **Cleave** | Deal 2 damage to two random enemy minions. | **Vodka Shot Roulette** | Every minion drinks shot of vodka and Two random enemy minions in the squad immediately take 2 damage. |
+| **2** | **Fiery War Axe** | 3/2 Weapon. | **Ak-47** | Cheap, indestructible 2-mana classic from 1891 that still dominates the early game. |
+| **2** | **Heroic Strike** | Give your hero +4 Attack this turn. | **Bottle of Vodka** | Instant liquid courage: swing for massive face damage this turn and worry about the hangover tomorrow. |
+| **3** | **Shield Block** | Gain 5 Armor. Draw a card. | **Cozy Neighbourhood** | Brutalist gray apartment panel that tanks 5 damage and lets you dig deeper into your stockpile. |
+| **3** | **Warsong Commander** *(June 2014)* | 2/3 Minion. Whenever you summon a minion with 3 or less Attack, give it Charge. | **Commissar with a Megaphone** | Stands behind the lines yelling *"Not one step back!"* so every cheap conscript charges forward immediately. |
+| **4** | **Kor'kron Elite** | 4/3 Minion. Charge. | **Gopnik Squatting in Adidas** | Shows up uninvited in three stripes, sunflower seeds in hand, ready to throw hands immediately. |
+| **5** | **Arcanite Reaper** | 5/2 Weapon. | **Hammer and Sickle** | The iconic 5-Attack dual-purpose tool of the proletariat—two heavy swings and nothing left standing. |
+
+---
+
+### Classic Set (15 Cards)
+
+| Cost | Original 2014 Card | Exact 2014 Effect | Russia / USSR Meme & Satire Skin | Why It Fits |
+| --- | --- | --- | --- | --- |
+| **0** | **Inner Rage** | Deal 1 damage to a minion and give it +2 Attack. | **Gulag Motivational Poster** | *"The beatings will continue until morale improves"*—hurts your own guy for 1 so he hits 2 harder. |
+| **1** | **Shield Slam** | Deal 1 damage to a minion for each Armor you have. | **Iron Curtain Drop** | Turns 30 turns of cold-war stockpiling and isolation (*Armor*) into a 30-damage trolling. |
+| **1** | **Upgrade!** | If you have a weapon, give it +1/+1. Otherwise equip a 1/3 weapon. | **Duct Tape & Bottle of Vodka** | Fixes a broken T-34 tank with scrap metal, or hands you a blunt rolling pin (*1/3*) if you're unarmed. |
+| **2** | **Armorsmith** | 1/4 Minion. Whenever a friendly minion takes damage, gain 1 Armor. | **Babushka's Medical Advice ("Put a Cabbage Leaf on It")** | Checks every bruised family member and pulls another folk remedy out of the pantry for each one.|
+| **2** | **Battle Rage** | Draw a card for each damaged friendly character. | **KGB Incident Report ** - Every bruised comrade on the field requires a separate 40-page interrogation transcript filed directly into your hand.
+| **2** | **Commanding Shout** | Your minions can't be reduced below 1 Health this turn. Draw a card. | **"You Are Not Authorized to Die"**| Russian bureaucracy in action: nobody has signed the death certificate paperwork yet, so every unit legally has to survive at 1 HP until the end of the turn.
+| **2** | **Cruel Taskmaster** | 2/2 Minion. Battlecry: Deal 1 damage to a minion and give it +2 Attack. | **Slavic Girlfriend ("Do Whatever You Want")** — Takes 1 HP off a minion hp and gives +2 Attack out of pure survival instinct.
+| **2** | **Rampage** | Give a damaged minion +3/+3. | **Siberian Therapy** | Extreme heat sauna followed by freezing lake water hole shocks a battered unit into +3/+3 peak resilience.|
+| **2** | **Slam** | Deal 2 damage to a minion. If it survives, draw a card. | **Siberia Gulag Sentence** | Hits a target for 2; if they survive the winter, you get a full intelligence report out of them. |
+| **3** | **Frothing Berserker** | 2/4 Minion. Whenever ANY minion takes damage, gain +1 Attack. | **Blyat-Mobile Lada Driver** | Road-rage meter climbs +1 Attack every time anyone on either side of the highway gets scratched. |
+| **4** | **Arathi Weaponsmith** | 3/3 Minion. Battlecry: Equip a 2/2 weapon. | **Bear in Soviet hat** | Drops onto the board and casually hands you a Rusty AK-47 (*2/2 Weapon*). |
+| **4** | **Mortal Strike** | Deal 4 damage. If your hero has 12 or less Health, deal 6 instead. | **Red Button Suitcase (Cheget)** | Normally just a 4-damage warning threat, until your hero hits 12 HP and someone actually unlocks the nuclear briefcase for 6.|
+| **5** | **Brawl** | Destroy all minions except one (chosen randomly). | **Oligarch Auction** | Everyone beats each other senseless in a chaotic free-for-all until one random oligarch walks away owning everything. |
+| **7** | **Gorehowl** | 7/1 Weapon. Attacking a minion costs 1 Attack instead of 1 Durability. | **St. Petersburg Troll Factory (Internet Research Agency)** | Launches with massive 7-Attack viral outrage and keeps chipping away at enemy minions turn after turn (losing 1 Attack per thread instead of 1 Durability) because the bot accounts never actually get banned.
+| **8** | **Grommash Hellscream** | 4/9 Minion. Charge. Enrage: +6 Attack. | **Putin on a Bear** | Enters with immediate **Charge**—and the second you poke him (*Cruel Taskmaster / Inner Rage*), turns into a 10/8 unstoppable revolution. |
+
+### Signature 2014 Combos in Lore
+
+* **The Classic 12-Damage Finisher:** Drop **Comrade Lenin (Grommash)** (8 mana) + **Gulag Motivational Poster (Inner Rage)** (0 mana) for an instant 10/8 Charge swing—plus a **Rusty Mosin-Nagant** or **Hammer and Sickle** swing to end the game.
+* **The Board Wipe:** Play **1991 Soviet Collapse (Brawl)** when the enemy floods the board, then finish the lone survivor with **Lubyanka Basement Visit (Execute)**.

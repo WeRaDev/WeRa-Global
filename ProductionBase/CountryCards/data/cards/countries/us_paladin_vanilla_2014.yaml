@@ -1,0 +1,463 @@
+# US class pool — All 25 Vanilla (June 2014) Paladin cards (10 Basic + 15 Classic) + tokens.
+# Modeled on the tone and structure of KnowledgeBase/research/All_25_Vanilla_2014_Warrior_Class.txt
+ruleset_id: hs2014-core-inspired-v0
+archetype_map: hs2014_vanilla_paladin
+cards:
+  # === BASIC SET (10 Cards — Free) ===
+  - id: us_wtf_is_a_kilometer
+    name: "\"WTF Is a Kilometer?!\""
+    class: us
+    type: spell
+    cost: 1
+    rarity: free
+    set: vanilla_2014_basic
+    roles: [buff, early]
+    text: "Give a minion +3 Attack."
+    flavor: "Pure unfiltered Imperial-unit rage gives any unit +3 raw bald-eagle Attack immediately."
+    hs2014_analogue: "Blessing of Might"
+    meme_origin:
+      summary: "Viral American measurement-system eagle-screech meme as cheap +3 Attack buff."
+      evidence_status: hypothesis
+
+  - id: us_hollywood_plot_armor
+    name: "Hollywood Plot Armor"
+    class: us
+    type: spell
+    cost: 1
+    rarity: free
+    set: vanilla_2014_basic
+    roles: [protect, early]
+    text: "Give a minion GlowShield."
+    flavor: "Walks away from the explosion in slow motion without looking back—first hit doesn't even scratch."
+    hs2014_analogue: "Hand of Protection"
+    meme_origin:
+      summary: "American action-movie protagonist invulnerability trope as 1-mana GlowShield."
+      evidence_status: hypothesis
+
+  - id: us_economic_sanctions
+    name: "Economic Sanctions"
+    class: us
+    type: spell
+    cost: 1
+    rarity: free
+    set: vanilla_2014_basic
+    roles: [removal, control]
+    text: "Change a minion's Attack to 1."
+    flavor: "Freezes an enemy titan's assets and shrinks its Attack to 1 while leaving it awkwardly stuck on the board."
+    hs2014_analogue: "Humility"
+    meme_origin:
+      summary: "Geopolitical US sanctions package meme neutering a giant threat without destroying it."
+      evidence_status: hypothesis
+
+  - id: us_suburban_dad_bbq_tongs
+    name: "Suburban Dad's BBQ Tongs"
+    class: us
+    type: weapon
+    cost: 1
+    attack: 1
+    durability: 4
+    rarity: free
+    set: vanilla_2014_basic
+    roles: [weapon, early]
+    text: ""
+    flavor: "Mandatory double-click test before swatting four pesky 1-HP threats off the lawn."
+    hs2014_analogue: "Light's Justice"
+    meme_origin:
+      summary: "American suburban grilling dad clicking tongs meme as 1/4 early poke weapon."
+      evidence_status: hypothesis
+
+  - id: us_american_healthcare
+    name: "American Healthcare ($47,000 Band-Aid)"
+    class: us
+    type: spell
+    cost: 2
+    rarity: free
+    set: vanilla_2014_basic
+    roles: [heal]
+    text: "Restore 6 Health to a character."
+    flavor: "Miracle 6-HP recovery on the spot—2 mana is just the copay; do not open the itemized hospital bill."
+    hs2014_analogue: "Holy Light"
+    meme_origin:
+      summary: "Ubiquitous X/IG meme about absurd itemized US hospital bills paired with big instant heal."
+      evidence_status: hypothesis
+
+  - id: us_american_portion_sizes
+    name: "American Portion Sizes (\"Super-Size It\")"
+    class: us
+    type: spell
+    cost: 4
+    rarity: free
+    set: vanilla_2014_basic
+    roles: [buff, midrange]
+    text: "Give a minion +4/+4."
+    flavor: "Turns a skinny 1/1 recruit into an absolute 5/5 unit with one \"medium\" 64-oz soda and bottomless fries."
+    hs2014_analogue: "Blessing of Kings"
+    meme_origin:
+      summary: "Classic Europe-vs-US giant fast-food portion size meme as massive +4/+4 buff."
+      evidence_status: hypothesis
+
+  - id: us_did_someone_say_oil
+    name: "\"Did Someone Say OIL?!\""
+    class: us
+    type: spell
+    cost: 4
+    rarity: free
+    set: vanilla_2014_basic
+    roles: [removal, aoe, face]
+    text: "Deal 2 damage to all enemies."
+    flavor: "The microsecond crude oil is mentioned, eagles screech overhead and 2 damage of Freedom hits every enemy."
+    hs2014_analogue: "Consecration"
+    meme_origin:
+      summary: "Classic geopolitical 'America invading for oil' internet meme as board-wide enemy sweep."
+      evidence_status: verified
+
+  - id: us_amazon_prime_same_day
+    name: "Amazon Prime Same-Day Drop"
+    class: us
+    type: spell
+    cost: 4
+    rarity: free
+    set: vanilla_2014_basic
+    roles: [removal, draw]
+    text: "Deal 3 damage to a character. Draw a card."
+    flavor: "Drops a 3-damage box on any porch by 5 PM and immediately notifies you your next package is out for delivery."
+    hs2014_analogue: "Hammer of Wrath"
+    meme_origin:
+      summary: "American hyper-speed delivery meme as targeted 3 damage plus card cycle."
+      evidence_status: hypothesis
+
+  - id: us_lifted_ford_f150
+    name: "Lifted Ford F-150"
+    class: us
+    type: weapon
+    cost: 4
+    attack: 4
+    durability: 2
+    rarity: free
+    set: vanilla_2014_basic
+    roles: [weapon, heal, midrange]
+    text: "Whenever your hero attacks, restore 2 Health to it."
+    flavor: "Two massive 4-Attack bumper swings; heated leather seats restore 2 Health right before impact."
+    hs2014_analogue: "Truesilver Champion"
+    meme_origin:
+      summary: "Oversized American pickup truck stereotype as iconic 4/2 healing weapon."
+      evidence_status: hypothesis
+
+  - id: us_money_printer_go_brrr
+    name: "Fed Chairman (\"Money Printer Go Brrr\")"
+    class: us
+    type: minion
+    cost: 7
+    attack: 5
+    health: 6
+    rarity: free
+    set: vanilla_2014_basic
+    keywords: [BattleDrop]
+    roles: [heal, late]
+    text: "BattleDrop: Restore 6 Health to your hero."
+    flavor: "Prints 6 emergency HP straight onto your balance sheet while dropping a chunky 5/6 suit (no Taunt—the Fed doesn't block inflation)."
+    hs2014_analogue: "Guardian of Kings"
+    meme_origin:
+      summary: "Viral 2020s Wojak 'Money Printer Go Brrr' Federal Reserve meme as late 5/6 heal."
+      evidence_status: verified
+
+  # === CLASSIC SET (15 Cards) ===
+  - id: us_nsa_wiretap
+    name: "NSA Wiretap (\"Hi to Your FBI Agent\")"
+    class: us
+    type: spell
+    cost: 1
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [draw, early]
+    text: "Choose a minion. Whenever it attacks, draw a card."
+    flavor: "Your personal FBI agent watches that minion's every move; every attack drops another intel file into your hand."
+    hs2014_analogue: "Blessing of Wisdom"
+    meme_origin:
+      summary: "Classic 'My FBI Agent watching through my webcam' meme as attack-triggered card draw."
+      evidence_status: hypothesis
+
+  - id: us_reciprocal_tariffs
+    name: "Reciprocal Tariffs (\"100% Back at You\")"
+    class: us
+    type: spell
+    cost: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [HiddenPlan]
+    roles: [secret, face]
+    text: "HiddenPlan: When your hero takes damage, deal that much damage to the enemy hero."
+    flavor: "Slap America's face for 5? Boom—immediate 5-damage retaliatory tariff right back to your chin."
+    hs2014_analogue: "Eye for an Eye"
+    meme_origin:
+      summary: "Trade-war reciprocal tariff headline meme as mirror-damage Secret."
+      evidence_status: hypothesis
+
+  - id: us_secret_service_dive
+    name: "Secret Service Dive (\"Get Down Mr. President!\")"
+    class: us
+    type: spell
+    cost: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [HiddenPlan]
+    roles: [secret, protect]
+    text: "HiddenPlan: When an enemy attacks, summon a 2/1 Secret Service Intern as the new target."
+    related_tokens: [token_secret_service_intern]
+    flavor: "An unpaid 2/1 Secret Service Intern dives in slow motion across the board yelling \"GET DOWN!\""
+    hs2014_analogue: "Noble Sacrifice"
+    meme_origin:
+      summary: "Classic 'Get Down Mr. President' Secret Service dive meme matching Noble Sacrifice's iconic intercept."
+      evidence_status: hypothesis
+
+  - id: us_too_big_to_fail
+    name: "Wall Street Bailout (\"Too Big to Fail\")"
+    class: us
+    type: spell
+    cost: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [HiddenPlan]
+    roles: [secret, value]
+    text: "HiddenPlan: When one of your minions dies, return it to life with 1 Health."
+    flavor: "Completely bankrupt and wiped out? Taxpayers immediately revive it on life support at 1 HP like nothing happened."
+    hs2014_analogue: "Redemption"
+    meme_origin:
+      summary: "2008 Wall Street 'Too Big to Fail' bailout meme as resurrection-at-1-HP Secret."
+      evidence_status: hypothesis
+
+  - id: us_tsa_security_check
+    name: "TSA Security Check (\"Shoes Off, Laptop Out\")"
+    class: us
+    type: spell
+    cost: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [HiddenPlan]
+    roles: [secret, control]
+    text: "HiddenPlan: When your opponent plays a minion, reduce its Health to 1."
+    flavor: "Even an 8-mana colossus leaves Terminal B humiliated, shoeless, and reduced to 1 Health."
+    hs2014_analogue: "Repentance"
+    meme_origin:
+      summary: "Universal airport TSA checkpoint frustration meme reducing any arriving minion to 1 HP."
+      evidence_status: hypothesis
+
+  - id: us_billboard_injury_lawyer
+    name: "Billboard Injury Lawyer (\"1-800-SUE\")"
+    class: us
+    type: minion
+    cost: 2
+    attack: 2
+    health: 2
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [protect, early, tempo]
+    text: "BattleDrop: Give a friendly minion GlowShield."
+    flavor: "Flashes a blinding highway-billboard grin and wraps your ally in an ironclad liability shield."
+    hs2014_analogue: "Argent Protector"
+    meme_origin:
+      summary: "American highway personal-injury lawyer billboard trope (Better Call Saul vibes) granting GlowShield."
+      evidence_status: hypothesis
+
+  - id: us_declaration_of_equality
+    name: "Declaration of Equality (\"1 HP For All\")"
+    class: us
+    type: spell
+    cost: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [control, combo, aoe]
+    text: "Change the Health of ALL minions to 1."
+    flavor: "We hold these truths to be self-evident: oligarchs, bears, and interns all drop to 1 Health."
+    hs2014_analogue: "Equality"
+    meme_origin:
+      summary: "Declaration of Independence riff ('all minions are created 1 HP') pairing with OIL sweep."
+      evidence_status: hypothesis
+
+  - id: us_suburban_hoa_karen
+    name: "Suburban HOA Karen (\"Speak to the Manager\")"
+    class: us
+    type: minion
+    cost: 3
+    attack: 3
+    health: 3
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [control, midrange]
+    text: "BattleDrop: Change an enemy minion's Attack to 1."
+    flavor: "Waves the neighborhood bylaw binder until even a 10-Attack bear apologizes and drops to 1 Attack."
+    hs2014_analogue: "Aldor Peacekeeper"
+    meme_origin:
+      summary: "Iconic American 'Karen / HOA rulebook' meme echoing 'Follow the rules!' Attack-to-1 debuff."
+      evidence_status: hypothesis
+
+  - id: us_raise_the_debt_ceiling
+    name: "Raise the Debt Ceiling"
+    class: us
+    type: spell
+    cost: 3
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [draw, tempo]
+    text: "Draw cards until you have as many in hand as your opponent."
+    flavor: "Out of cards while your rival hoards? Just vote at 11:59 PM to lift the ceiling until your hand matches theirs."
+    hs2014_analogue: "Divine Favor"
+    meme_origin:
+      summary: "Recurring US Congress midnight debt-ceiling vote meme as catch-up hand refill."
+      evidence_status: hypothesis
+
+  - id: us_pentagon_defense_budget
+    name: "Pentagon Defense Budget ($850 Billion)"
+    class: us
+    type: weapon
+    cost: 3
+    attack: 1
+    durability: 5
+    rarity: epic
+    set: vanilla_2014_classic
+    roles: [weapon, buff, value]
+    text: "Whenever you summon a minion, give it +1/+1 and this loses 1 Durability."
+    flavor: "Don't swing it—park it in the weapon slot and funnel +1/+1 tactical upgrades into your next five deployments."
+    hs2014_analogue: "Sword of Justice"
+    meme_origin:
+      summary: "US defense-budget military-industrial funding meme buffing every summoned unit."
+      evidence_status: hypothesis
+
+  - id: us_x_algorithm_boost
+    name: "X Algorithm Boost (Going Mega-Viral)"
+    class: us
+    type: spell
+    cost: 5
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [buff, finisher]
+    text: "Double a minion's Attack."
+    flavor: "One chaotic viral clip doubles a minion's clout overnight, turning a buffed recruit into a double-digit headline."
+    hs2014_analogue: "Blessed Champion"
+    meme_origin:
+      summary: "US tech/social-media algorithmic virality doubling a minion's Attack."
+      evidence_status: hypothesis
+
+  - id: us_florida_man_roulette
+    name: "Florida Man Headline Roulette"
+    class: us
+    type: spell
+    cost: 5
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [draw, face, removal]
+    text: "Draw a card and deal damage equal to its Cost."
+    flavor: "Pure chaos lottery: pull a 1-cost card for a light chuckle, or topdeck an 8-cost titan and blast for 8."
+    hs2014_analogue: "Holy Wrath"
+    meme_origin:
+      summary: "Iconic 'Google Florida Man + your birthday' headline roulette meme as draw-cost burn."
+      evidence_status: hypothesis
+
+  - id: us_fourth_of_july_fireworks
+    name: "4th of July Backyard Fireworks"
+    class: us
+    type: spell
+    cost: 6
+    rarity: epic
+    set: vanilla_2014_classic
+    roles: [aoe, face, finisher]
+    text: "Deal 8 damage randomly split among enemy characters."
+    flavor: "Eight questionable driveway rockets shooting wildly into every enemy minion and hero on screen."
+    hs2014_analogue: "Avenging Wrath"
+    meme_origin:
+      summary: "Chaotic American 4th of July backyard fireworks meme as 8 random damage pings."
+      evidence_status: hypothesis
+
+  - id: us_trillion_dollar_stimulus
+    name: "Trillion-Dollar Stimulus Package"
+    class: us
+    type: spell
+    cost: 8
+    rarity: epic
+    set: vanilla_2014_classic
+    roles: [heal, draw, late]
+    text: "Restore 8 Health. Draw 3 cards."
+    flavor: "Massive bipartisan late-game liquidity dump: +8 Health and 3 fresh cards straight into the economy."
+    hs2014_analogue: "Lay on Hands"
+    meme_origin:
+      summary: "US trillion-dollar congressional omnibus/stimulus package meme as massive heal + draw 3."
+      evidence_status: hypothesis
+
+  - id: us_trump_big_beautiful_wall
+    name: "Donald Trump (\"The Big Beautiful Wall\")"
+    class: us
+    type: minion
+    cost: 8
+    attack: 6
+    health: 6
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [GlowShield, TauntWall, DeathEcho]
+    roles: [taunt, finisher, late]
+    text: "GlowShield, TauntWall. DeathEcho: Equip a 5/3 Executive Order Sharpie."
+    related_tokens: [token_executive_sharpie]
+    flavor: "Literal TauntWall plus Teflon GlowShield; even after leaving the board, his Sharpie keeps swinging for 5."
+    hs2014_analogue: "Tirion Fordring"
+    meme_origin:
+      summary: "Public political cartoon archetype matching Putin on a Bear: The Wall (Taunt), Teflon (Shield), Sharpie (5/3 weapon)."
+      evidence_status: hypothesis
+
+  # === TOKENS (Uncollectible) ===
+  - id: token_patriot_recruit
+    name: "Patriot Recruit"
+    class: us
+    type: minion
+    cost: 1
+    attack: 1
+    health: 1
+    rarity: free
+    set: vanilla_2014_basic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    flavor: "Aviators on. Tiny flag ready."
+    hs2014_analogue: "Silver Hand Recruit"
+    meme_origin:
+      summary: "Token 1/1 unit summoned by US Hero Power Export Democracy."
+      evidence_status: hypothesis
+
+  - id: token_secret_service_intern
+    name: "Secret Service Intern"
+    class: us
+    type: minion
+    cost: 1
+    attack: 2
+    health: 1
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    flavor: "GET DOWN MR. PRESIDENT!"
+    hs2014_analogue: "Defender"
+    meme_origin:
+      summary: "Token 2/1 body summoned by Secret Service Dive HiddenPlan."
+      evidence_status: hypothesis
+
+  - id: token_executive_sharpie
+    name: "Executive Order Sharpie"
+    class: us
+    type: weapon
+    cost: 5
+    attack: 5
+    durability: 3
+    rarity: legendary
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token, weapon]
+    text: ""
+    flavor: "Thick black ink. Three huge swings."
+    hs2014_analogue: "Ashbringer"
+    meme_origin:
+      summary: "Token 5/3 weapon equipped by Donald Trump DeathEcho."
+      evidence_status: hypothesis

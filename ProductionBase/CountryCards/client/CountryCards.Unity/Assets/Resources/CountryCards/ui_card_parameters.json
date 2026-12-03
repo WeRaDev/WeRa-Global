@@ -1,0 +1,16 @@
+{
+  "disabledAlpha": 0.5,
+  "hoverHeight": 1.0,
+  "hoverRotation": false,
+  "hoverScale": 1.3,
+  "hoverSpeed": 15.0,
+  "height": 0.12,
+  "spacing": 0.0,
+  "bentAngle": 20.0,
+  "rotationSpeed": 20.0,
+  "rotationSpeedP2": 500.0,
+  "movementSpeed": 4.0,
+  "scaleSpeed": 8.0,
+  "startSizeWhenDraw": 0.05,
+  "discardedSize": 0.5
+}

@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CountryCards — UiCard Engine Client</title>
+  <style>
+    :root {
+      --bg: #11161d;
+      --panel: #19212c;
+      --border: #2c3849;
+      --text: #eef3f8;
+      --muted: #93a1b5;
+      --gold: #f0b849;
+      --crimson: #d94c44;
+      --green: #38b26f;
+      --blue: #4c9be8;
+    }
+    * { box-sizing: border-box; user-select: none; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 45%, #1e2836 0%, #0f141a 100%);
+      color: var(--text); height: 100vh; overflow: hidden; display: grid;
+      grid-template-columns: 1fr 310px;
+    }
+    .arena {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 10px 18px; overflow: hidden;
+    }
+    .topbar {
+      display: flex; align-items: center; gap: 10px; z-index: 40;
+      background: rgba(17, 22, 29, 0.86); padding: 6px 12px; border-radius: 10px;
+      border: 1px solid var(--border); width: fit-content;
+    }
+    .topbar label { font-size: 13px; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .btn {
+      background: #253142; color: var(--text); border: 1px solid #3c4d64;
+      border-radius: 7px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: #314258; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: #c58a24; border-color: #f0b849; color: #111; }
+    .btn-primary:hover:not(:disabled) { background: #e0a334; }
+
+    /* UiCard Configs Panel */
+    .configs-panel {
+      position: absolute; top: 54px; left: 18px; width: 270px; z-index: 60;
+      background: rgba(20, 27, 36, 0.96); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; display: none; font-size: 12px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+    }
+    .configs-panel.open { display: block; }
+    .configs-panel h4 { margin: 0 0 8px 0; font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: .05em; }
+    .cfg-row { display: grid; grid-template-columns: 112px 1fr 38px; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .cfg-row input[type=range] { width: 100%; accent-color: var(--gold); }
+    .cfg-val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    /* Hero + enemy hand */
+    .hero-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 14px; background: rgba(25, 33, 44, 0.85); border: 1px solid var(--border);
+      border-radius: 10px; z-index: 20;
+    }
+    .hero-badge {
+      display: flex; align-items: center; gap: 10px; padding: 5px 10px; border-radius: 8px;
+      border: 2px solid transparent; transition: border-color .15s, box-shadow .15s;
+    }
+    .hero-badge.attackable { border-color: var(--crimson); cursor: pointer; box-shadow: 0 0 14px rgba(217, 76, 68, 0.45); }
+    .hero-badge.ready-attacker { border-color: var(--green); cursor: pointer; box-shadow: 0 0 12px rgba(56, 178, 111, 0.45); }
+    .hero-badge.selected { border-color: var(--gold); box-shadow: 0 0 16px rgba(240, 184, 73, 0.7); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: #263140;
+    }
+    .pill-hp { background: #5a1f24; color: #ffd4d6; }
+    .pill-armor { background: #3b4452; color: #dbe5f3; }
+    .pill-mana { background: #1c4470; color: #cce6ff; }
+    .pill-weapon { background: #523b18; color: #ffe2a4; }
+    .pill-threat { background: #4a2d1b; color: #ffcca8; }
+    .pill-threat.lethal { background: #961d24; color: #fff; box-shadow: 0 0 12px rgba(217,76,68,0.6); }
+
+    /* Boards & DropZones (UiCard DropZoneBattleField orange + DropZoneHand green) */
+    .play-surface {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px;
+      position: relative; margin: 6px 0;
+    }
+    .drop-zone-battlefield {
+      border: 2px dashed rgba(240, 148, 54, 0.25); border-radius: 14px;
+      background: rgba(240, 148, 54, 0.03); padding: 10px;
+      transition: background .15s, border-color .15s, box-shadow .15s;
+      display: flex; flex-direction: column; gap: 10px; min-height: 255px; justify-content: space-between;
+    }
+    .drop-zone-battlefield.drag-active {
+      border-color: #f09436; background: rgba(240, 148, 54, 0.14);
+      box-shadow: inset 0 0 28px rgba(240, 148, 54, 0.22);
+    }
+    .board-row {
+      display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 112px;
+    }
+    .board-empty-hint { font-size: 12px; color: rgba(255,255,255,0.22); letter-spacing: .04em; }
+
+    .minion-card {
+      width: 112px; height: 112px; border-radius: 12px; background: #1e2734;
+      border: 2px solid #495a72; padding: 6px 7px; display: flex; flex-direction: column;
+      justify-content: space-between; position: relative; transition: transform .15s, box-shadow .15s;
+    }
+    .minion-card.us { border-color: #caa041; }
+    .minion-card.ru { border-color: #b7453e; }
+    .minion-card.taunt { box-shadow: 0 0 0 3px #90a4be; }
+    .minion-card.glow { box-shadow: 0 0 0 3px #f7df79, 0 0 14px rgba(247,223,121,0.5); }
+    .minion-card.can-attack { border-color: var(--green); cursor: pointer; box-shadow: 0 0 12px rgba(56, 178, 111, 0.55); }
+    .minion-card.selected { border-color: var(--gold); transform: translateY(-6px); box-shadow: 0 0 18px rgba(240, 184, 73, 0.75); }
+    .minion-card.targetable { border-color: var(--crimson); cursor: pointer; box-shadow: 0 0 14px rgba(217, 76, 68, 0.55); }
+    .minion-name { font-size: 11px; font-weight: 700; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .minion-tags { font-size: 9px; color: #9fc4ef; text-transform: uppercase; letter-spacing: .03em; }
+    .minion-stats { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
+    .stat-atk { background: #9b6a16; padding: 1px 6px; border-radius: 6px; }
+    .stat-hp { background: #8e2329; padding: 1px 6px; border-radius: 6px; }
+
+    /* Hand Zone + UiPlayerHandBender stage */
+    .hand-stage {
+      position: relative; height: 176px; display: flex; align-items: flex-end; justify-content: center;
+      border-radius: 12px; border: 2px dashed transparent; transition: border-color .15s, background .15s;
+    }
+    .hand-stage.drag-active {
+      border-color: var(--green); background: rgba(56, 178, 111, 0.12);
+    }
+    .enemy-hand-stage {
+      position: relative; height: 68px; display: flex; align-items: flex-start; justify-content: center;
+      pointer-events: auto;
+    }
+
+    .ui-card {
+      position: absolute; width: 124px; height: 168px; border-radius: 10px;
+      background: linear-gradient(160deg, #273242 0%, #19202b 100%);
+      border: 2px solid #596b85; padding: 8px; display: flex; flex-direction: column;
+      justify-content: space-between; box-shadow: 0 8px 18px rgba(0,0,0,0.55);
+      transform-origin: center center; cursor: grab; will-change: transform, opacity;
+    }
+    .ui-card.us { border-color: #d8aa45; }
+    .ui-card.ru { border-color: #c94840; }
+    .ui-card.playable { box-shadow: 0 0 14px rgba(56, 178, 111, 0.55), 0 8px 18px rgba(0,0,0,0.55); }
+    .ui-card.disabled { cursor: not-allowed; }
+    .ui-card.dragging { cursor: grabbing; pointer-events: none; z-index: 999 !important; box-shadow: 0 20px 38px rgba(0,0,0,0.75); }
+    .ui-card.enemy-back {
+      background: repeating-linear-gradient(45deg, #273246, #273246 8px, #1c2434 8px, #1c2434 16px);
+      border-color: #5b6e8d; cursor: default;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; }
+    .card-cost {
+      min-width: 24px; height: 24px; border-radius: 50%; background: #1e6dc4; color: #fff;
+      font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid #86c0ff; flex-shrink: 0;
+    }
+    .card-title { font-size: 11px; font-weight: 700; line-height: 1.15; text-align: right; }
+    .card-body { font-size: 10px; color: #d5dfec; line-height: 1.25; overflow: hidden; }
+    .card-flavor { font-size: 9px; color: #8c9bb0; font-style: italic; margin-top: 3px; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; }
+
+    /* Sidebar log + inspector */
+    .sidebar {
+      background: #131922; border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+    }
+    .sidebar-head { padding: 12px; border-bottom: 1px solid var(--border); }
+    .sidebar-head h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--gold); }
+    .sidebar-sub { font-size: 11px; color: var(--muted); }
+    .inspector {
+      padding: 10px 12px; border-bottom: 1px solid var(--border); min-height: 112px;
+      background: #171f2b; font-size: 12px;
+    }
+    .log-list {
+      flex: 1; overflow-y: auto; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; line-height: 1.45; color: #b9c5d6;
+    }
+    .log-line.turn { color: var(--gold); font-weight: 700; margin-top: 6px; }
+    .log-line.result { color: #6ef0a7; font-weight: 800; font-size: 12px; margin-top: 8px; }
+    .banner {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      background: rgba(15, 20, 27, 0.96); border: 2px solid var(--gold);
+      padding: 20px 28px; border-radius: 14px; text-align: center; z-index: 1000; display: none;
+    }
+    .banner.open { display: block; }
+  </style>
+</head>
+<body>
+  <main class="arena">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+      <div class="topbar">
+        <strong style="color:var(--gold); font-size:13px;">CountryCards × UiCard</strong>
+        <label><input type="checkbox" id="toggleConfigs" /> Configs</label>
+        <label><input type="checkbox" id="togglePeek" /> Peek Enemy Hand</label>
+        <button class="btn" onclick="resetMatch('us')">Play US (Paladin)</button>
+        <button class="btn" onclick="resetMatch('ru')">Play RU (Warrior)</button>
+      </div>
+      <div id="statusToast" style="font-size:12px; color:#9ec8f6;"></div>
+    </div>
+
+    <div class="configs-panel" id="configsPanel">
+      <h4>UiCardParameters Live Tuner</h4>
+      <div id="cfgSliders"></div>
+      <div style="margin-top:8px; display:flex; justify-content:space-between; gap:6px;">
+        <label style="font-size:11px;"><input type="checkbox" id="cfgHoverRot" /> hoverRotation</label>
+        <div style="display:flex; gap:5px;">
+          <button class="btn" onclick="copyParamsJson()">Copy JSON</button>
+          <button class="btn" onclick="resetParams()">Defaults</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enemy Strip + Enemy Hand (UiCard P2 mirrored bender) -->
+    <div>
+      <div class="enemy-hand-stage" id="enemyHandStage"></div>
+      <div class="hero-strip" id="enemyStrip"></div>
+    </div>
+
+    <!-- Play Area: DropZoneBattleField (orange on drag) -->
+    <div class="play-surface">
+      <div class="drop-zone-battlefield" id="battlefieldZone">
+        <div class="board-row" id="enemyBoard"></div>
+        <div style="height:1px; background:rgba(255,255,255,0.08);"></div>
+        <div class="board-row" id="playerBoard"></div>
+      </div>
+    </div>
+
+    <!-- Player Strip + Player Hand (UiPlayerHandBender arc + DropZoneHand green on drag) -->
+    <div>
+      <div class="hero-strip" id="playerStrip" style="margin-bottom:6px;"></div>
+      <div class="hand-stage" id="playerHandStage"></div>
+    </div>
+
+    <div class="banner" id="gameOverBanner">
+      <h2 id="winnerTitle" style="margin:0 0 8px 0; color:var(--gold);"></h2>
+      <p id="winnerSub" style="margin:0 0 14px 0; font-size:13px; color:var(--muted);"></p>
+      <button class="btn btn-primary" onclick="resetMatch(STATE.human_side)">Play Again</button>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <h3>Vanilla 2014 Match Engine</h3>
+      <div class="sidebar-sub">Drag hand cards into the orange zone to play; drop back in green hand zone to cancel. Click ready green units/weapon to attack.</div>
+    </div>
+    <div class="inspector" id="inspector">Hover any card to inspect its meme origin & 2014 analogue.</div>
+    <div class="log-list" id="logList"></div>
+  </aside>
+
+<script>
+// Exact UiCardParameters mirror + FSM state tags matching Assets/Scripts/UICard/UiCardParameters/UiCardParameters.cs
+let PARAMS_DEFAULTS = {};
+let PARAMS = {};
+let STATE = null;
+let SELECTED_ATTACKER = null; // null | "hero" | board_index
+let DRAG_STATE = null;        // { index, el, startX, startY, offsetX, offsetY }
+let PEEK_ENEMY = false;
+
+const SLIDER_SPECS = [
+  ["spacing", -55, 25, 1],
+  ["bentAngle", 0, 50, 1],
+  ["height", 0, 1.2, 0.02],
+  ["hoverHeight", 0, 90, 2],
+  ["hoverScale", 1.0, 1.6, 0.05],
+  ["hoverSpeed", 2, 25, 1],
+  ["movementSpeed", 1, 15, 1],
+  ["disabledAlpha", 0.1, 1.0, 0.05],
+];
+
+async function api(url, method = "GET", body = null) {
+  const opts = { method, headers: { "Content-Type": "application/json" } };
+  if (body !== null) opts.body = JSON.stringify(body);
+  const res = await fetch(url, opts);
+  return await res.json();
+}
+
+function initConfigsUi() {
+  const host = document.getElementById("cfgSliders");
+  host.innerHTML = "";
+  for (const [key, min, max, step] of SLIDER_SPECS) {
+    const row = document.createElement("div");
+    row.className = "cfg-row";
+    row.innerHTML = `<span>${key}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${PARAMS[key]}" data-key="${key}"><span class="cfg-val" id="val_${key}">${Number(PARAMS[key]).toFixed(2)}</span>`;
+    row.querySelector("input").addEventListener("input", (e) => {
+      PARAMS[key] = parseFloat(e.target.value);
+      document.getElementById("val_" + key).textContent = PARAMS[key].toFixed(2);
+      renderHands();
+    });
+    host.appendChild(row);
+  }
+  const rotBox = document.getElementById("cfgHoverRot");
+  rotBox.checked = !!PARAMS.hoverRotation;
+  rotBox.onchange = () => { PARAMS.hoverRotation = rotBox.checked; renderHands(); };
+}
+
+const KEYWORD_GLOSSARY = {
+  TauntWall: "Enemies must attack this minion first.",
+  GlowShield: "Negates the first damage instance taken.",
+  RushLane: "May attack immediately on the turn summoned.",
+  HiddenPlan: "Secret triggered automatically on opponent's turn.",
+  BattleDrop: "Triggers when played from hand.",
+  DeathEcho: "Triggers when destroyed.",
+  Enrage: "Gains bonus power while damaged.",
+  SpellAmp: "Increases damage dealt by your spells.",
+  ShadowVeil: "Cannot be targeted until it attacks.",
+  SpellDodge: "Cannot be targeted by spells or Hero Powers.",
+  Mute: "Strips all card text and keywords.",
+};
+
+function resetParams() {
+  PARAMS = { ...PARAMS_DEFAULTS, spacing: -14, hoverHeight: 36 };
+  initConfigsUi();
+  renderHands();
+}
+
+function copyParamsJson() {
+  const txt = JSON.stringify(PARAMS, null, 2);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showStatus("Copied UiCardParameters JSON to clipboard."));
+  } else {
+    showStatus("UiCardParameters logged to console.");
+    console.log(txt);
+  }
+}
+
+function showStatus(msg) {
+  document.getElementById("statusToast").textContent = msg || "";
+}
+
+function inspectCard(card) {
+  const el = document.getElementById("inspector");
+  if (!card) return;
+  const stats = card.type === "minion" ? `${card.attack}/${card.health}` : card.type === "weapon" ? `${card.attack}/${card.durability} Weapon` : "Spell";
+  const kws = (card.keywords || []).filter(k => KEYWORD_GLOSSARY[k]);
+  const kwHtml = kws.length
+    ? `<div style="margin-top:4px; font-size:10px; color:#9cd1a5;">${kws.map(k => `<b>${escapeHtml(k)}:</b> ${escapeHtml(KEYWORD_GLOSSARY[k])}`).join(" · ")}</div>`
+    : "";
+  const costText = card.cost === "-" ? "Board" : `${card.cost}m`;
+  el.innerHTML = `
+    <div style="font-weight:700; color:var(--gold); margin-bottom:4px;">${escapeHtml(card.name)} (${costText} · ${stats})</div>
+    <div style="margin-bottom:4px;">${card.text ? escapeHtml(card.text) : "<i>No rules text</i>"}</div>
+    <div style="font-size:11px; color:var(--muted);">${escapeHtml(card.flavor || "")}</div>
+    ${kwHtml}
+    ${card.hs2014_analogue ? `<div style="font-size:10px; color:#7fb2eb; margin-top:4px;">2014 Analogue: ${escapeHtml(card.hs2014_analogue)}</div>` : ""}
+  `;
+}
+
+// Implements UiPlayerHandBender.CalcFirstAngle + BentAngle arc math from Assets/Scripts/UICard/UiPlayerHand/UiPlayerHandBender.cs
+function computeHandTransforms(count, cardWidth, spacing, bentAngle, heightFactor, isPlayer) {
+  if (count === 0) return [];
+  const fullAngle = -bentAngle;
+  const anglePerCard = fullAngle / count;
+  const magicMathFactor = 0.1;
+  const firstAngle = -(fullAngle / 2) + fullAngle * magicMathFactor;
+  const handWidth = count * cardWidth + (count - 1) * spacing;
+  let offsetX = -handWidth / 2;
+  const pivotFactor = isPlayer ? 1 : -1;
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const angleTwist = (firstAngle + i * anglePerCard) * pivotFactor;
+    const x = offsetX + cardWidth / 2;
+    const yDistance = Math.abs(angleTwist) * heightFactor * 2.4;
+    const y = (isPlayer ? 1 : -1) * yDistance;
+    const rot = isPlayer ? -angleTwist : (180 - angleTwist);
+    out.push({ x, y, rot, z: i + 1 });
+    offsetX += cardWidth + spacing;
+  }
+  return out;
+}
+
+function renderHands() {
+  if (!STATE) return;
+  const pStage = document.getElementById("playerHandStage");
+  const eStage = document.getElementById("enemyHandStage");
+  pStage.innerHTML = "";
+  eStage.innerHTML = "";
+
+  const pHand = STATE.player.hand;
+  const pLayouts = computeHandTransforms(pHand.length, 124, PARAMS.spacing, PARAMS.bentAngle, PARAMS.height, true);
+  const transitionMs = Math.max(80, Math.round(1100 / Math.max(1, PARAMS.movementSpeed)));
+
+  pHand.forEach((card, idx) => {
+    const layout = pLayouts[idx];
+    const boardFull = card.type === "minion" && STATE.player.board.length >= 7;
+    const affordable = card.cost <= STATE.player.mana && !boardFull && !STATE.winner;
+    const div = document.createElement("div");
+    div.className = `ui-card ${card.cardClass === "us" ? "us" : card.cardClass === "ru" ? "ru" : ""} ${affordable ? "playable" : "disabled"}`;
+    div.dataset.fsm = affordable ? "Idle" : "Disable";
+    const baseTransform = `translate(${layout.x}px, ${layout.y}px) rotate(${layout.rot}deg)`;
+    div.style.transform = baseTransform;
+    div.style.zIndex = String(layout.z);
+    div.style.opacity = affordable ? "1" : String(PARAMS.disabledAlpha);
+    div.style.transition = `transform ${transitionMs}ms ease-out, opacity 150ms`;
+
+    const statBadge = card.type === "minion"
+      ? `<span class="stat-atk">${card.attack}</span><span class="stat-hp">${card.health}</span>`
+      : card.type === "weapon"
+        ? `<span class="stat-atk">${card.attack}</span><span class="pill-weapon" style="padding:1px 6px;border-radius:6px;">${card.durability}D</span>`
+        : `<span style="font-size:10px;color:#93a1b5;">SPELL</span>`;
+
+    div.innerHTML = `
+      <div class="card-top"><div class="card-cost">${card.cost}</div><div class="card-title">${card.name}</div></div>
+      <div class="card-body">${card.text || ""}<div class="card-flavor">${card.flavor || ""}</div></div>
+      <div class="card-bottom">${statBadge}</div>
+    `;
+
+    div.addEventListener("mouseenter", () => {
+      inspectCard(card);
+      if (DRAG_STATE) return;
+      div.dataset.fsm = "Hover";
+      const hRot = PARAMS.hoverRotation ? layout.rot : 0;
+      div.style.transition = `transform ${Math.max(60, Math.round(900 / Math.max(1, PARAMS.hoverSpeed)))}ms ease-out`;
+      div.style.transform = `translate(${layout.x}px, ${layout.y - PARAMS.hoverHeight}px) rotate(${hRot}deg) scale(${PARAMS.hoverScale})`;
+      div.style.zIndex = "120";
+    });
+    div.addEventListener("mouseleave", () => {
+      if (DRAG_STATE) return;
+      div.dataset.fsm = affordable ? "Idle" : "Disable";
+      div.style.transform = baseTransform;
+      div.style.zIndex = String(layout.z);
+    });
+    div.addEventListener("mousedown", (e) => {
+      if (e.button !== 0 || STATE.winner) return;
+      if (!affordable) {
+        showStatus(`Cannot play ${card.name}: need ${card.cost} mana (have ${STATE.player.mana}).`);
+        return;
+      }
+      e.preventDefault();
+      SELECTED_ATTACKER = null;
+      const rect = div.getBoundingClientRect();
+      DRAG_STATE = { index: idx, el: div, card, offsetX: e.clientX - rect.left, offsetY: e.clientY - rect.top };
+      div.dataset.fsm = "Drag";
+      div.classList.add("dragging");
+      div.style.position = "fixed";
+      div.style.left = `${rect.left}px`;
+      div.style.top = `${rect.top}px`;
+      div.style.transition = "none";
+      div.style.transform = "rotate(0deg) scale(1.06)";
+      document.body.appendChild(div);
+      document.getElementById("battlefieldZone").classList.add("drag-active");
+      document.getElementById("playerHandStage").classList.add("drag-active");
+    });
+
+    pStage.appendChild(div);
+  });
+
+  // Enemy Hand (P2 mirrored fan + UiCard Peek support)
+  const eHand = STATE.enemy.hand;
+  const eLayouts = computeHandTransforms(eHand.length, 92, -28, PARAMS.bentAngle * 0.7, PARAMS.height, false);
+  eHand.forEach((card, idx) => {
+    const l = eLayouts[idx];
+    const div = document.createElement("div");
+    div.className = `ui-card ${PEEK_ENEMY ? "" : "enemy-back"}`;
+    div.style.width = "92px"; div.style.height = "112px";
+    div.style.transform = `translate(${l.x}px, ${-36 + l.y}px) rotate(${l.rot}deg)`;
+    div.style.zIndex = String(l.z);
+    if (PEEK_ENEMY) {
+      div.innerHTML = `<div class="card-top"><div class="card-cost">${card.cost}</div><div class="card-title" style="font-size:9px;">${card.name}</div></div><div class="card-body" style="font-size:8px;">${card.text || ""}</div>`;
+      div.addEventListener("mouseenter", () => inspectCard(card));
+    }
+    eStage.appendChild(div);
+  });
+}
+
+window.addEventListener("mousemove", (e) => {
+  if (!DRAG_STATE) return;
+  DRAG_STATE.el.style.left = `${e.clientX - DRAG_STATE.offsetX}px`;
+  DRAG_STATE.el.style.top = `${e.clientY - DRAG_STATE.offsetY}px`;
+});
+
+window.addEventListener("mouseup", async (e) => {
+  if (!DRAG_STATE) return;
+  const { index, el } = DRAG_STATE;
+  DRAG_STATE = null;
+  document.getElementById("battlefieldZone").classList.remove("drag-active");
+  document.getElementById("playerHandStage").classList.remove("drag-active");
+
+  const bfRect = document.getElementById("battlefieldZone").getBoundingClientRect();
+  el.remove();
+  const droppedInPlayZone = e.clientX >= bfRect.left && e.clientX <= bfRect.right && e.clientY >= bfRect.top && e.clientY <= bfRect.bottom;
+  if (droppedInPlayZone) {
+    const res = await api("/api/play", "POST", { hand_index: index });
+    STATE = res.state;
+    showStatus(STATE.message);
+    renderAll();
+  } else {
+    showStatus("Card returned to Hand Zone.");
+    renderHands();
+  }
+});
+
+function renderAll() {
+  if (!STATE) return;
+  const p = STATE.player;
+  const e = STATE.enemy;
+  const enemyHasTaunt = e.board.some(m => m.keywords.includes("TauntWall"));
+
+  // Enemy hero strip (+ CCGS telegraphed-intent incoming board/weapon threat)
+  const eStrip = document.getElementById("enemyStrip");
+  const eHeroTargetable = SELECTED_ATTACKER !== null && !enemyHasTaunt && !STATE.winner;
+  const enemyThreat = e.board.reduce((acc, m) => acc + (m.cant_attack ? 0 : m.attack), 0) + (e.weapon ? e.weapon.attack : 0);
+  const lethalThreat = enemyThreat >= (p.health + p.armor);
+  eStrip.innerHTML = `
+    <div class="hero-badge ${eHeroTargetable ? "attackable" : ""}" id="enemyHeroBadge">
+      <div>
+        <div style="font-weight:800; font-size:14px;">${e.hero_name} <span style="color:var(--muted); font-weight:400;">(${e.name})</span></div>
+        <div style="font-size:11px; color:var(--muted);">HP: ${e.hp_name} · Deck: ${e.deck_count} · Secrets: ${e.secrets_count}</div>
+      </div>
+      <span class="pill pill-hp">HP ${e.health}</span>
+      ${e.armor ? `<span class="pill pill-armor">Armor ${e.armor}</span>` : ""}
+      ${e.weapon ? `<span class="pill pill-weapon">${e.weapon.name} (${e.weapon.attack}/${e.weapon.durability})</span>` : ""}
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="pill pill-threat ${lethalThreat ? "lethal" : ""}" title="Incoming board + weapon damage on enemy turn">Threat ${enemyThreat}${lethalThreat ? " LETHAL" : ""}</span>
+      <span class="pill pill-mana">Turn ${STATE.turn} · AI Mana ${e.max_mana}</span>
+    </div>
+  `;
+  if (eHeroTargetable) {
+    document.getElementById("enemyHeroBadge").onclick = () => performAttack("hero");
+  }
+
+  // Player hero strip
+  const pStrip = document.getElementById("playerStrip");
+  const hpReady = !p.hp_used && p.mana >= p.hp_cost && !STATE.winner && !(p.class_id === "us" && p.board.length >= 7);
+  pStrip.innerHTML = `
+    <div class="hero-badge ${p.hero_can_attack ? "ready-attacker" : ""} ${SELECTED_ATTACKER === "hero" ? "selected" : ""}" id="playerHeroBadge">
+      <div>
+        <div style="font-weight:800; font-size:14px;">${p.hero_name} <span style="color:var(--muted); font-weight:400;">(${p.name})</span></div>
+        <div style="font-size:11px; color:var(--muted);">Deck: ${p.deck_count} · Secrets: ${p.secrets.length}</div>
+      </div>
+      <span class="pill pill-hp">HP ${p.health}</span>
+      ${p.armor ? `<span class="pill pill-armor">Armor ${p.armor}</span>` : ""}
+      ${p.weapon ? `<span class="pill pill-weapon">${p.weapon.name} (${p.weapon.attack}/${p.weapon.durability})</span>` : ""}
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="pill pill-mana">Mana ${p.mana} / ${p.max_mana}</span>
+      <button class="btn" id="heroPowerBtn" ${hpReady ? "" : "disabled"}>${p.hp_name} (2)</button>
+      <button class="btn btn-primary" id="endTurnBtn" ${STATE.winner ? "disabled" : ""}>End Turn</button>
+    </div>
+  `;
+  if (p.hero_can_attack) {
+    document.getElementById("playerHeroBadge").onclick = () => {
+      SELECTED_ATTACKER = SELECTED_ATTACKER === "hero" ? null : "hero";
+      renderAll();
+    };
+  }
+  document.getElementById("heroPowerBtn").onclick = async () => {
+    SELECTED_ATTACKER = null;
+    const res = await api("/api/hero-power", "POST", {});
+    STATE = res.state;
+    showStatus(STATE.message);
+    renderAll();
+  };
+  document.getElementById("endTurnBtn").onclick = async () => {
+    SELECTED_ATTACKER = null;
+    const prevLen = STATE.log.length;
+    const res = await api("/api/end-turn", "POST", {});
+    STATE = res.state;
+    const recentPlays = STATE.log.slice(prevLen).filter(l => l.includes(" plays ") || l.includes(" uses "));
+    const summary = recentPlays.length ? `Last AI: ${recentPlays.map(s => s.trim()).slice(-2).join(" | ")}` : STATE.message;
+    showStatus(summary);
+    renderAll();
+  };
+
+  // Boards
+  renderBoardRow("enemyBoard", e.board, true, enemyHasTaunt);
+  renderBoardRow("playerBoard", p.board, false, enemyHasTaunt);
+  renderHands();
+
+  // Log
+  const logEl = document.getElementById("logList");
+  logEl.innerHTML = STATE.log.map(line => {
+    const cls = line.startsWith("-- Turn") ? "log-line turn" : line.startsWith("=== RESULT") ? "log-line result" : "log-line";
+    return `<div class="${cls}">${escapeHtml(line)}</div>`;
+  }).join("");
+  logEl.scrollTop = logEl.scrollHeight;
+
+  // Game over banner
+  const banner = document.getElementById("gameOverBanner");
+  if (STATE.winner) {
+    banner.classList.add("open");
+    document.getElementById("winnerTitle").textContent = STATE.winner === STATE.human_side.toUpperCase() ? "VICTORY!" : STATE.winner === "DRAW" ? "DRAW!" : "DEFEAT!";
+    document.getElementById("winnerSub").textContent = `Winner: ${STATE.winner} on Turn ${STATE.turn} (${p.name} ${p.health} HP vs ${e.name} ${e.health} HP)`;
+  } else {
+    banner.classList.remove("open");
+  }
+}
+
+function renderBoardRow(containerId, minions, isEnemy, enemyHasTaunt) {
+  const row = document.getElementById(containerId);
+  if (minions.length === 0) {
+    row.innerHTML = `<div class="board-empty-hint">${isEnemy ? "Enemy Battlefield" : "Drop cards here to play"}</div>`;
+    return;
+  }
+  row.innerHTML = "";
+  minions.forEach((m) => {
+    const card = document.createElement("div");
+    const isTaunt = m.keywords.includes("TauntWall");
+    const targetable = isEnemy && SELECTED_ATTACKER !== null && (!enemyHasTaunt || isTaunt);
+    const canAtk = !isEnemy && m.can_attack && !STATE.winner;
+    const isSel = !isEnemy && SELECTED_ATTACKER === m.index;
+    card.className = `minion-card ${m.cardClass} ${isTaunt ? "taunt" : ""} ${m.glow ? "glow" : ""} ${canAtk ? "can-attack" : ""} ${isSel ? "selected" : ""} ${targetable ? "targetable" : ""}`;
+    const badges = [isTaunt ? "TauntWall" : "", m.glow ? "GlowShield" : "", m.cant_attack ? "Can'tAtk" : ""].filter(Boolean).join(" · ");
+    card.innerHTML = `
+      <div class="minion-name">${m.name}</div>
+      <div class="minion-tags">${badges}</div>
+      <div class="minion-stats"><span class="stat-atk">${m.attack}</span><span class="stat-hp">${m.health}</span></div>
+    `;
+    card.addEventListener("mouseenter", () => inspectCard({ name: m.name, type: "minion", cost: "-", attack: m.attack, health: m.health, keywords: m.keywords, text: m.text, flavor: m.flavor }));
+    if (canAtk) {
+      card.onclick = () => {
+        SELECTED_ATTACKER = isSel ? null : m.index;
+        renderAll();
+      };
+    } else if (targetable) {
+      card.onclick = () => performAttack(m.index);
+    }
+    row.appendChild(card);
+  });
+}
+
+async function performAttack(target) {
+  const atk = SELECTED_ATTACKER;
+  SELECTED_ATTACKER = null;
+  const res = await api("/api/attack", "POST", { attacker: atk, target });
+  STATE = res.state;
+  showStatus(STATE.message);
+  renderAll();
+}
+
+async function resetMatch(side) {
+  SELECTED_ATTACKER = null;
+  const res = await api("/api/reset", "POST", { player_side: side });
+  STATE = res.state;
+  showStatus(`Started new match as ${side.toUpperCase()}.`);
+  renderAll();
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+document.getElementById("toggleConfigs").onchange = (e) => {
+  document.getElementById("configsPanel").classList.toggle("open", e.target.checked);
+};
+document.getElementById("togglePeek").onchange = (e) => {
+  PEEK_ENEMY = e.target.checked;
+  renderHands();
+};
+
+(async function boot() {
+  const data = await api("/api/bootstrap");
+  PARAMS_DEFAULTS = data.ui_card_parameters;
+  PARAMS = { ...PARAMS_DEFAULTS, spacing: -14, hoverHeight: 36 };
+  STATE = data.state;
+  initConfigsUi();
+  renderAll();
+})();
+</script>
+</body>
+</html>

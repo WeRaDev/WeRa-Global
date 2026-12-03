@@ -1,0 +1,2322 @@
+# Global Neutral pool — All 110 Vanilla (June 2014) Classic Neutral cards (40 Common, 36 Rare, 10 Epic, 24 Legendary) + Tokens.
+# Exact June 2014 snapshot stats (e.g., 4-mana Leeroy, 5-mana Auctioneer, 3-mana BGH, 2-mana Owl, 2/1 Leper/Abusive, 3/2 Juggler, 20-mana Molten Giant, global Murloc/MemeFrog buffs, no Mech/Elemental tribes).
+ruleset_id: hs2014-core-inspired-v0
+archetype_map: hs2014_vanilla_neutral_classic
+cards:
+  # =========================================================================
+  # COMMON (40 Cards)
+  # =========================================================================
+  - id: gn_un_observer
+    name: "UN Observer Mission"
+    class: global
+    type: minion
+    cost: 0
+    attack: 1
+    health: 1
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [early, token]
+    text: ""
+    flavor: "Zero mana, 1/1 stats, strongly worded presence."
+    hs2014_analogue: "Wisp"
+    meme_origin:
+      summary: "UN peacekeeping/observer joke as 0-mana 1/1 vanilla body."
+      evidence_status: hypothesis
+
+  - id: gn_rage_bait_commenter
+    name: "Rage-Bait Reply Guy"
+    class: global
+    type: minion
+    cost: 1
+    attack: 2
+    health: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [buff, aggro, early]
+    text: "BattleDrop: Give a minion +2 Attack this turn."
+    flavor: "June 2014 2/1 stats! Insults your favorite country until it hits 2 harder."
+    hs2014_analogue: "Abusive Sergeant (June 2014: 2/1)"
+    meme_origin:
+      summary: "Online instigator yelling 'actually' to pump Attack for one turn."
+      evidence_status: hypothesis
+
+  - id: gn_unpaid_fact_checker
+    name: "Blue-Check Reply Guy"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [GlowShield]
+    roles: [early, sticky]
+    text: "GlowShield"
+    flavor: "1/1 stats protected by a $8/month badge from the first roast."
+    hs2014_analogue: "Argent Squire"
+    meme_origin:
+      summary: "Paid verification shield meme absorbing one hit."
+      evidence_status: hypothesis
+
+  - id: gn_spiteful_exit_post
+    name: "\"I'm Leaving This Chat\" Poster"
+    class: global
+    type: minion
+    cost: 1
+    attack: 2
+    health: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [DeathEcho]
+    roles: [aggro, face, early]
+    text: "DeathEcho: Deal 2 damage to the enemy hero."
+    flavor: "June 2014 2/1 stats! Slams the door with a 2-damage parting paragraph."
+    hs2014_analogue: "Leper Gnome (June 2014: 2/1)"
+    meme_origin:
+      summary: "Dramatic group-chat departure announcement meme."
+      evidence_status: hypothesis
+
+  - id: gn_bureaucratic_form_wall
+    name: "Notarized Stamp Form"
+    class: global
+    type: minion
+    cost: 1
+    attack: 0
+    health: 4
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [TauntWall]
+    roles: [taunt, early]
+    text: "TauntWall"
+    flavor: "Cannot hit back, still eats 4 damage while you wait at Window #3."
+    hs2014_analogue: "Shieldbearer"
+    meme_origin:
+      summary: "Universal municipal paperwork obstacle meme."
+      evidence_status: hypothesis
+
+  - id: gn_cruise_ship_passenger
+    name: "All-Inclusive Deckhand"
+    class: global
+    type: minion
+    cost: 1
+    attack: 2
+    health: 1
+    tribe: Pirate
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [aggro, tempo, early]
+    text: "Has RushLane while you have a weapon equipped."
+    flavor: "Sprints straight to the buffet the moment a weapon hits the table."
+    hs2014_analogue: "Southsea Deckhand"
+    meme_origin:
+      summary: "Weapon-triggered early RushLane Pirate tourist."
+      evidence_status: hypothesis
+
+  - id: gn_lurker_anon
+    name: "Group Chat Lurker"
+    class: global
+    type: minion
+    cost: 1
+    attack: 2
+    health: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [ShadowVeil]
+    roles: [aggro, early]
+    text: "ShadowVeil"
+    flavor: "Reads every single message on 'Read', never sends anything until trading up."
+    hs2014_analogue: "Worgen Infiltrator"
+    meme_origin:
+      summary: "Silent 'Seen at 2:14 AM' lurker waiting to ambush."
+      evidence_status: hypothesis
+
+  - id: gn_double_tap_pigeon
+    name: "Double-Espresso Sparrow"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 1
+    tribe: Beast
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [WindSwing]
+    roles: [combo, early]
+    text: "WindSwing"
+    flavor: "Two tiny pecks per turn—terrifying if Super-Sized."
+    hs2014_analogue: "Young Dragonhawk"
+    meme_origin:
+      summary: "Over-caffeinated 1/1 Beast attacking twice."
+      evidence_status: hypothesis
+
+  - id: gn_petty_grudge_holder
+    name: "Petty Neighbor"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [synergy, early]
+    text: "Enrage: +3 Attack"
+    flavor: "2/3 polite wave until your hedge touches his fence—then 5/2 fury."
+    hs2014_analogue: "Amani Berserker"
+    meme_origin:
+      summary: "Suburban feud escalating from polite to 5 Attack on first scratch."
+      evidence_status: hypothesis
+
+  - id: gn_duty_free_smuggler
+    name: "Duty-Free Bag Runner"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 3
+    tribe: Pirate
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [weapon-synergy, tempo]
+    text: "BattleDrop: Gain Attack equal to the Attack of your weapon."
+    flavor: "Turns an AK-47 into a 5/3 carry-on, or an Executive Sharpie into a 7/3."
+    hs2014_analogue: "Bloodsail Raider"
+    meme_origin:
+      summary: "Airport duty-free smuggler scaling with weapon power."
+      evidence_status: hypothesis
+
+  - id: gn_pack_alpha_shiba
+    name: "Bonk Doge"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 2
+    tribe: Beast
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [board, buff]
+    text: "Adjacent minions have +1 Attack."
+    flavor: "Much trade. Very +1 Attack. Wow."
+    hs2014_analogue: "Dire Wolf Alpha"
+    meme_origin:
+      summary: "Classic Doge/Cheems Shiba Inu meme boosting adjacent allies."
+      evidence_status: verified
+
+  - id: gn_diplomatic_immunity_envoy
+    name: "Diplomatic Immunity Plates"
+    class: global
+    type: minion
+    cost: 2
+    attack: 3
+    health: 2
+    tribe: Dragon
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [SpellDodge]
+    roles: [early, tempo]
+    text: "Can't be targeted by spells or Hero Powers."
+    flavor: "Parks in a fire lane with 3/2 stats; Pixel Poke and Cable News can't touch it."
+    hs2014_analogue: "Faerie Dragon"
+    meme_origin:
+      summary: "Diplomatic license plate parking-ticket immunity meme."
+      evidence_status: hypothesis
+
+  - id: gn_cancel_owl
+    name: "Thread Mute Button"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 1
+    tribe: Beast
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [tech, mute]
+    text: "BattleDrop: Mute a minion."
+    flavor: "June 2014 2-mana Silence! Hits Mute on any TauntWall or buff pile."
+    hs2014_analogue: "Ironbeak Owl (June 2014: 2 mana)"
+    meme_origin:
+      summary: "Group-chat 'Mute for 8 hours' icon silencing dramatic boards."
+      evidence_status: hypothesis
+
+  - id: gn_meme_archaeologist
+    name: "Screenshot Hoarder"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [DeathEcho]
+    roles: [draw, early]
+    text: "DeathEcho: Draw a card."
+    flavor: "Wait until you kick him—his dying act drops receipts in your hand."
+    hs2014_analogue: "Loot Hoarder"
+    meme_origin:
+      summary: "Friend who saves embarrassing screenshots for leverage."
+      evidence_status: hypothesis
+
+  - id: gn_chaotic_shitposter
+    name: "Chaotic Group-Chat Bomber"
+    class: global
+    type: minion
+    cost: 2
+    attack: 3
+    health: 2
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [rng, early]
+    text: "BattleDrop: Deal 3 damage randomly split between all other characters."
+    flavor: "Tags @everyone with three random grenades—usually hits your own hero."
+    hs2014_analogue: "Mad Bomber"
+    meme_origin:
+      summary: "Chaotic '@everyone' ping pinging both sides indiscriminately."
+      evidence_status: hypothesis
+
+  - id: gn_flight_rebooker
+    name: "Rebooking Agent"
+    class: global
+    type: minion
+    cost: 2
+    attack: 3
+    health: 2
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [combo, tempo]
+    text: "BattleDrop: Return a friendly minion from the battlefield to your hand."
+    flavor: "Sends your favorite BattleDrop back to economy class so you can play it twice."
+    hs2014_analogue: "Youthful Brewmaster"
+    meme_origin:
+      summary: "Overbooked airline bounce-back meme."
+      evidence_status: hypothesis
+
+  - id: gn_investigative_journalist
+    name: "Doomscrolling Journalist"
+    class: global
+    type: minion
+    cost: 3
+    attack: 1
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [draw, synergy]
+    text: "Whenever this minion takes damage, draw a card."
+    flavor: "Poked by Chernobyl or Taskmaster? Files another exclusive scoop into hand."
+    hs2014_analogue: "Acolyte of Pain"
+    meme_origin:
+      summary: "24-hour breaking-news cycle feeding off board damage."
+      evidence_status: hypothesis
+
+  - id: gn_street_food_cart
+    name: "2 AM Street Kebab Cart"
+    class: global
+    type: minion
+    cost: 3
+    attack: 3
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [heal, midrange]
+    text: "BattleDrop: Restore 3 Health."
+    flavor: "3/3 stats and miraculously restores 3 Health after a rough night."
+    hs2014_analogue: "Earthen Ring Farseer"
+    meme_origin:
+      summary: "Late-night street-food salvation meme across European & US cities."
+      evidence_status: hypothesis
+
+  - id: gn_engagement_vulture
+    name: "Drama Alert Channel"
+    class: global
+    type: minion
+    cost: 3
+    attack: 2
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [board, threat]
+    text: "Whenever a minion dies, gain +1 Attack."
+    flavor: "Monetizes every trade on both boards at +1 Attack per funeral."
+    hs2014_analogue: "Flesheating Ghoul"
+    meme_origin:
+      summary: "YouTube drama-recap channel feeding off internet casualties."
+      evidence_status: hypothesis
+
+  - id: gn_nokia_3310
+    name: "Nokia 3310 (\"Indestructible\")"
+    class: global
+    type: minion
+    cost: 3
+    attack: 2
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [DeathEcho]
+    roles: [sticky, midrange]
+    text: "DeathEcho: Summon a 2/1 Cracked Screen."
+    related_tokens: [token_cracked_screen]
+    flavor: "No Mech tag in June 2014—just pure Finnish brick energy that refuses to die."
+    hs2014_analogue: "Harvest Golem (no Mech tag in June 2014)"
+    meme_origin:
+      summary: "Indestructible Nokia 3310 meme leaving behind a working 2/1 shard."
+      evidence_status: verified
+
+  - id: gn_stealth_paparazzo
+    name: "Undercover Stray Cat"
+    class: global
+    type: minion
+    cost: 3
+    attack: 4
+    health: 2
+    tribe: Beast
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [ShadowVeil]
+    roles: [aggro, threat]
+    text: "ShadowVeil"
+    flavor: "Hides in an Istanbul cafe until striking for 4."
+    hs2014_analogue: "Jungle Panther"
+    meme_origin:
+      summary: "Stealthy viral street cat waiting to pounce."
+      evidence_status: hypothesis
+
+  - id: gn_road_rage_commuter
+    name: "Roundabout Road-Rage Commuter"
+    class: global
+    type: minion
+    cost: 3
+    attack: 3
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [combo, synergy]
+    text: "Enrage: WindSwing and +1 Attack"
+    flavor: "Polite 3/3 until someone cuts him off—then 4-Attack double-swing!"
+    hs2014_analogue: "Raging Worgen"
+    meme_origin:
+      summary: "Commuter rage turning one scratch into double 4-Attack swings."
+      evidence_status: hypothesis
+
+  - id: gn_influencer_bubble
+    name: "Teflon Podcast Guest"
+    class: global
+    type: minion
+    cost: 3
+    attack: 3
+    health: 1
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [GlowShield]
+    roles: [sticky, tempo]
+    text: "GlowShield"
+    flavor: "3 Attack, 1 HP, protected by an unbreakable media bubble."
+    hs2014_analogue: "Scarlet Crusader"
+    meme_origin:
+      summary: "Media-shielded pundit surviving one hit despite 1 Health."
+      evidence_status: hypothesis
+
+  - id: gn_grumpy_customs_guard
+    name: "Grumpy Border Booth"
+    class: global
+    type: minion
+    cost: 3
+    attack: 2
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [TauntWall]
+    roles: [taunt, synergy]
+    text: "TauntWall. Enrage: +3 Attack"
+    flavor: "2/3 blockade—argue with the stamp and it hits back for 5."
+    hs2014_analogue: "Tauren Warrior"
+    meme_origin:
+      summary: "Grumpy customs booth escalating when challenged."
+      evidence_status: hypothesis
+
+  - id: gn_double_shift_courier
+    name: "Double-Shift Courier"
+    class: global
+    type: minion
+    cost: 3
+    attack: 2
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [WindSwing]
+    roles: [tempo]
+    text: "WindSwing"
+    flavor: "Delivers twice per turn if nobody stops his van."
+    hs2014_analogue: "Thrallmar Farseer"
+    meme_origin:
+      summary: "Two-deliveries-per-turn courier meme."
+      evidence_status: hypothesis
+
+  - id: gn_visa_renewal_desk
+    name: "Embassy Visa Renewal Desk"
+    class: global
+    type: minion
+    cost: 4
+    attack: 5
+    health: 4
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [combo, midrange]
+    text: "BattleDrop: Return a friendly minion from the battlefield to your hand."
+    flavor: "\"Missing apostille. Fly home and re-submit your 5/4 application.\""
+    hs2014_analogue: "Ancient Brewmaster"
+    meme_origin:
+      summary: "Expat embassy bounce-back bureaucracy meme."
+      evidence_status: hypothesis
+
+  - id: gn_clip_farm_editor
+    name: "Viral Clip-Farm Account"
+    class: global
+    type: minion
+    cost: 4
+    attack: 4
+    health: 2
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [draw, board]
+    text: "Whenever one of your other minions dies, draw a card."
+    flavor: "Turns every sacrificed 1/1 token into fresh timeline engagement."
+    hs2014_analogue: "Cult Master"
+    meme_origin:
+      summary: "X/TikTok repost account farming cards off trades."
+      evidence_status: hypothesis
+
+  - id: gn_gym_bro_spotter
+    name: "Gym Bro Spotter"
+    class: global
+    type: minion
+    cost: 4
+    attack: 4
+    health: 4
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [buff, tempo]
+    text: "BattleDrop: Give a minion +2 Attack this turn."
+    flavor: "\"ALL YOU BRO!\" (+2 Attack for one heroic trade)."
+    hs2014_analogue: "Dark Iron Dwarf"
+    meme_origin:
+      summary: "Fitness influencer 'all you bro' screaming spotter meme."
+      evidence_status: hypothesis
+
+  - id: gn_duty_free_corsair
+    name: "Black-Market Duty-Free Smuggler"
+    class: global
+    type: minion
+    cost: 4
+    attack: 3
+    health: 3
+    tribe: Pirate
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [TauntWall]
+    roles: [taunt, weapon-synergy]
+    text: "TauntWall. Costs (1) less per Attack of your weapon."
+    flavor: "0 mana when you're swinging a Lifted F-150 or Hammer and Sickle!"
+    hs2014_analogue: "Dread Corsair"
+    meme_origin:
+      summary: "Weapon-discounted Pirate TauntWall classic."
+      evidence_status: hypothesis
+
+  - id: gn_museum_velvet_wall
+    name: "Louvre Rope Barrier"
+    class: global
+    type: minion
+    cost: 4
+    attack: 1
+    health: 7
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [TauntWall]
+    roles: [taunt]
+    text: "TauntWall"
+    flavor: "1/7 pure obstacle separating tourists from the Mona Lisa."
+    hs2014_analogue: "Mogu'shan Warden"
+    meme_origin:
+      summary: "Crowded museum selfie barrier meme."
+      evidence_status: hypothesis
+
+  - id: gn_corporate_pr_shield
+    name: "Corporate PR Apology Video"
+    class: global
+    type: minion
+    cost: 4
+    attack: 3
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [GlowShield]
+    roles: [sticky, midrange]
+    text: "GlowShield"
+    flavor: "Starts with a sigh, a grey hoodie, and one free damage shield."
+    hs2014_analogue: "Silvermoon Guardian"
+    meme_origin:
+      summary: "YouTuber apology-video template absorbing the first wave."
+      evidence_status: hypothesis
+
+  - id: gn_hr_compliance_officer
+    name: "HR Compliance Officer"
+    class: global
+    type: minion
+    cost: 4
+    attack: 4
+    health: 3
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [tech, mute]
+    text: "BattleDrop: Mute a minion."
+    flavor: "4/3 body plus a mandatory sensitivity seminar that deletes card text."
+    hs2014_analogue: "Spellbreaker"
+    meme_origin:
+      summary: "Corporate HR meeting muting spicy board effects."
+      evidence_status: hypothesis
+
+  - id: gn_neighborhood_hoa_fence
+    name: "7-Foot Privacy Hedge"
+    class: global
+    type: minion
+    cost: 5
+    attack: 3
+    health: 6
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [TauntWall]
+    roles: [taunt, midrange]
+    text: "TauntWall"
+    flavor: "3/6 leafy wall blocking everyone's view."
+    hs2014_analogue: "Fen Creeper"
+    meme_origin:
+      summary: "Suburban boundary-dispute hedge wall."
+      evidence_status: hypothesis
+
+  - id: gn_tour_bus_captain
+    name: "Double-Decker Tour Guide"
+    class: global
+    type: minion
+    cost: 5
+    attack: 4
+    health: 4
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [board, midrange]
+    text: "BattleDrop: Summon a 2/2 Intern Assistant."
+    related_tokens: [token_intern_assistant]
+    flavor: "Brings a 4/4 microphone plus a 2/2 flag-waving assistant."
+    hs2014_analogue: "Silver Hand Knight"
+    meme_origin:
+      summary: "Flag-holding tour-group leader + assistant meme."
+      evidence_status: hypothesis
+
+  - id: gn_angry_mechanic
+    name: "Salty Garage Mechanic"
+    class: global
+    type: minion
+    cost: 5
+    attack: 4
+    health: 6
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [weapon-synergy, midrange]
+    text: "Enrage: Your weapon has +2 Attack."
+    flavor: "Poke him once and your weapon suddenly gets +2 Attack welded onto it."
+    hs2014_analogue: "Spiteful Smith"
+    meme_origin:
+      summary: "Grumpy local mechanic meme upgrading weapons when annoyed."
+      evidence_status: hypothesis
+
+  - id: gn_stealth_capybara_tiger
+    name: "VIP Lounge Tiger"
+    class: global
+    type: minion
+    cost: 5
+    attack: 5
+    health: 5
+    tribe: Beast
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [ShadowVeil]
+    roles: [midrange, threat]
+    text: "ShadowVeil"
+    flavor: "Unbothered 5/5 in ShadowVeil until guaranteeing a 5-damage strike."
+    hs2014_analogue: "Stranglethorn Tiger"
+    meme_origin:
+      summary: "Exotic-pet influencer flex hiding before a guaranteed 5/5 swing."
+      evidence_status: hypothesis
+
+  - id: gn_monopoly_telco
+    name: "Telecom Cartel CEO"
+    class: global
+    type: minion
+    cost: 5
+    attack: 7
+    health: 6
+    rarity: common
+    set: vanilla_2014_classic
+    roles: [tempo, threat]
+    text: "Your minions cost (3) more."
+    flavor: "Huge 7/6 stats for 5—convenience fee adds +3 mana to everyone else."
+    hs2014_analogue: "Venture Co. Mercenary"
+    meme_origin:
+      summary: "Ticketmaster/telecom hidden-fee monopoly meme."
+      evidence_status: hypothesis
+
+  - id: gn_nordic_ice_plunge
+    name: "Nordic Winter Ice-Plunge Coach"
+    class: global
+    type: minion
+    cost: 6
+    attack: 5
+    health: 5
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [control, late]
+    text: "BattleDrop: FreezeLock a character."
+    flavor: "5/5 body forcing any target into a frozen fjord until next turn."
+    hs2014_analogue: "Frost Elemental"
+    meme_origin:
+      summary: "Scandinavian wellness ice-bath TikTok trend freezing one target."
+      evidence_status: hypothesis
+
+  - id: gn_resort_spa_concierge
+    name: "All-Inclusive Spa Concierge"
+    class: global
+    type: minion
+    cost: 6
+    attack: 5
+    health: 4
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [heal, late]
+    text: "BattleDrop: Restore 4 Health to your hero."
+    flavor: "Cucumber slices and a 5/4 body restore 4 Health."
+    hs2014_analogue: "Priestess of Elune"
+    meme_origin:
+      summary: "Overpriced resort spa package restoring 4 Health."
+      evidence_status: hypothesis
+
+  - id: gn_double_shift_chopper
+    name: "News Helicopter Pilot"
+    class: global
+    type: minion
+    cost: 6
+    attack: 4
+    health: 5
+    rarity: common
+    set: vanilla_2014_classic
+    keywords: [WindSwing]
+    roles: [late, threat]
+    text: "WindSwing"
+    flavor: "Circles high-speed chases twice per turn for 8 total threat."
+    hs2014_analogue: "Windfury Harpy"
+    meme_origin:
+      summary: "Live TV helicopter chase coverage attacking twice."
+      evidence_status: hypothesis
+
+  # =========================================================================
+  # RARE (36 Cards)
+  # =========================================================================
+  - id: gn_triggered_chicken
+    name: "Triggered Reply Chicken"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 1
+    tribe: Beast
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [combo, meme]
+    text: "Enrage: +5 Attack"
+    flavor: "1/1 until someone buffs its Health and pokes it into a 6-Attack meme."
+    hs2014_analogue: "Angry Chicken"
+    meme_origin:
+      summary: "Classic Hearthstone/internet chicken combo meme."
+      evidence_status: hypothesis
+
+  - id: gn_customs_inspector_pirate
+    name: "Port Authority Sticker Guy"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 2
+    tribe: Pirate
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [tech, early]
+    text: "BattleDrop: Remove 1 Durability from your opponent's weapon."
+    flavor: "Shaves 1 durability off their AK-47 or Lifted F-150 for 1 mana."
+    hs2014_analogue: "Bloodsail Corsair"
+    meme_origin:
+      summary: "Port tariff inspection chipping weapon durability."
+      evidence_status: hypothesis
+
+  - id: gn_wellness_grifter
+    name: "Hydration Reminder Bot"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [synergy, early]
+    text: "Whenever a character is healed, gain +2 Attack."
+    flavor: "Every time someone sips water or heals, climbs +2 Attack."
+    hs2014_analogue: "Lightwarden"
+    meme_origin:
+      summary: "Twitch/Discord 'drink water' redeem scaling on heals."
+      evidence_status: hypothesis
+
+  - id: gn_viral_frog_trend
+    name: "Viral Frog Trend"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 2
+    tribe: MemeFrog
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [synergy, aggro]
+    text: "Whenever a MemeFrog is summoned, gain +1 Attack."
+    flavor: "June 2014 rule: grows +1 Attack off BOTH players' MemeFrogs."
+    hs2014_analogue: "Murloc Tidecaller (June 2014: any Murloc)"
+    meme_origin:
+      summary: "Exponential frog-meme snowball across the thread."
+      evidence_status: hypothesis
+
+  - id: gn_gossip_columnist
+    name: "Group-Chat Gossip Snitch"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [secret-synergy, early]
+    text: "Whenever a HiddenPlan is played, gain +1/+1."
+    flavor: "Lives for sub-tweets and HiddenPlans—gets +1/+1 every time someone sets one."
+    hs2014_analogue: "Secretkeeper"
+    meme_origin:
+      summary: "Friend who thrives on secret drama."
+      evidence_status: hypothesis
+
+  - id: gn_night_nurse_bot
+    name: "Tea-With-Honey Auntie"
+    class: global
+    type: minion
+    cost: 1
+    attack: 2
+    health: 1
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [buff, early]
+    text: "At the end of your turn, give another random friendly minion +1 Health."
+    flavor: "Hands out chamomile and +1 Health before bedtime."
+    hs2014_analogue: "Young Priestess"
+    meme_origin:
+      summary: "Wholesome tea-and-soup end-of-turn +1 Health buff."
+      evidence_status: hypothesis
+
+  - id: gn_unmoved_monolith
+    name: "Gridlocked Roundabout Monument"
+    class: global
+    type: minion
+    cost: 2
+    attack: 4
+    health: 5
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [synergy, taunt-target]
+    text: "Can't Attack."
+    flavor: "4/5 marble statue in the town square. Needs Mute or TauntWall to move."
+    hs2014_analogue: "Ancient Watcher"
+    meme_origin:
+      summary: "Immovable 4/5 monument awaiting TauntWall or Mute."
+      evidence_status: hypothesis
+
+  - id: gn_reverse_uno_card
+    name: "Uno Reverse Trickster"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [combo, tech]
+    text: "BattleDrop: Swap the Attack and Health of a minion."
+    flavor: "Instantly deletes 0/7 Doomsday Clocks or turns 2/7 Capybaras into 7/2 bombs."
+    hs2014_analogue: "Crazed Alchemist"
+    meme_origin:
+      summary: "Universal Uno Reverse Card group-chat meme."
+      evidence_status: verified
+
+  - id: gn_keyboard_sniper
+    name: "Reply-Thread Sniper"
+    class: global
+    type: minion
+    cost: 2
+    attack: 3
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [aggro, tempo]
+    text: "After you summon a minion, deal 1 damage to a random enemy."
+    flavor: "June 2014 3/2 stats! Fires 1-damage dunks every time an intern or frog joins."
+    hs2014_analogue: "Knife Juggler (June 2014: 3/2)"
+    meme_origin:
+      summary: "Rapid-fire reply-guy sniper throwing 1-dmg dunks per summon."
+      evidence_status: hypothesis
+
+  - id: gn_click_farm_bot
+    name: "Engagement-Bait Trend Rider"
+    class: global
+    type: minion
+    cost: 2
+    attack: 1
+    health: 3
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [spell-synergy]
+    text: "Whenever you cast a spell, gain +2 Attack this turn."
+    flavor: "Rides every spell headline for +2 Attack until midnight."
+    hs2014_analogue: "Mana Addict"
+    meme_origin:
+      summary: "Viral trend-hopper gaining burst Attack on spells."
+      evidence_status: hypothesis
+
+  - id: gn_tariffs_clerk
+    name: "Border Tariff Surcharge"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [tax, control]
+    text: "ALL minions cost (1) more."
+    flavor: "Adds a +1 mana import duty to every unit on both sides."
+    hs2014_analogue: "Mana Wraith"
+    meme_origin:
+      summary: "Customs surcharge taxing every minion drop by 1 mana."
+      evidence_status: hypothesis
+
+  - id: gn_motivational_gym_poster
+    name: "Hustle-Culture Coach"
+    class: global
+    type: minion
+    cost: 2
+    attack: 1
+    health: 3
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [buff, early]
+    text: "At the end of your turn, give another random friendly minion +1 Attack."
+    flavor: "\"Wake up at 4 AM, cold plunge, +1 Attack.\""
+    hs2014_analogue: "Master Swordsmith"
+    meme_origin:
+      summary: "LinkedIn '5 AM morning routine' hustle parody."
+      evidence_status: hypothesis
+
+  - id: gn_coupon_clipper
+    name: "Early-Bird Discount Broker"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [ramp, tempo]
+    text: "The first minion you play each turn costs (1) less."
+    flavor: "Applies a 1-mana promo code to your opening minion drop."
+    hs2014_analogue: "Pint-Sized Summoner"
+    meme_origin:
+      summary: "Promo-code discount hunter shaving 1 mana off first summon."
+      evidence_status: hypothesis
+
+  - id: gn_crowd_control_barricade
+    name: "Riot Fence Organizer"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 3
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [taunt, combo]
+    text: "BattleDrop: Give adjacent minions TauntWall."
+    flavor: "Turns two neighboring bodies (or statues) into instant TauntWalls."
+    hs2014_analogue: "Sunfury Protector"
+    meme_origin:
+      summary: "Event-security crowd-barrier placement granting adjacent TauntWall."
+      evidence_status: hypothesis
+
+  - id: gn_gaslight_commenter
+    name: "Main-Character Flame Starter"
+    class: global
+    type: minion
+    cost: 2
+    attack: 3
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [aoe, combo, control]
+    text: "After you cast a spell, deal 1 damage to ALL minions."
+    flavor: "Cast Declaration of Equality, watch him set the entire board on fire for 1."
+    hs2014_analogue: "Wild Pyromancer"
+    meme_origin:
+      summary: "Twitter main-character lighting a 1-damage firestorm on every spell."
+      evidence_status: hypothesis
+
+  - id: gn_random_zoom_roulette
+    name: "Auto-Swap Glitch Bot"
+    class: global
+    type: minion
+    cost: 3
+    attack: 0
+    health: 3
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [rng, meme]
+    text: "At the start of your turn, swap this minion with a random one in your hand."
+    flavor: "No Mech tag in June 2014—teleports an 8-drop onto the board for 3 mana if ignored."
+    hs2014_analogue: "Alarm-o-Bot (no Mech tag in June 2014)"
+    meme_origin:
+      summary: "Glitchy algorithmic swap pulling giants out of your hand."
+      evidence_status: hypothesis
+
+  - id: gn_rogue_mercenary_tweet
+    name: "Reckless Sanctions-Buster"
+    class: global
+    type: minion
+    cost: 3
+    attack: 4
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [RushLane, BattleDrop]
+    roles: [aggro, face]
+    text: "RushLane. BattleDrop: Give your opponent a Mana Crystal."
+    flavor: "June 2014 4/2 RushLane! Punches for 4 immediately, hands the rival an extra crystal."
+    hs2014_analogue: "Arcane Golem (June 2014: 4/2 Charge)"
+    meme_origin:
+      summary: "Short-sighted burst sprint trading long-term mana for 4 face damage."
+      evidence_status: hypothesis
+
+  - id: gn_leaked_group_chat_frog
+    name: "Leaked Group-Chat Frog"
+    class: global
+    type: minion
+    cost: 3
+    attack: 2
+    health: 2
+    tribe: MemeFrog
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [draw, mill]
+    text: "BattleDrop: Each player draws 2 cards."
+    flavor: "Forwards the whole screenshot archive—everyone draws 2 and burns over 10!"
+    hs2014_analogue: "Coldlight Oracle"
+    meme_origin:
+      summary: "Group-chat leak meme dumping 2 cards into both hands."
+      evidence_status: hypothesis
+
+  - id: gn_copium_frog
+    name: "Copium Reserve Frog"
+    class: global
+    type: minion
+    cost: 3
+    attack: 2
+    health: 3
+    tribe: MemeFrog
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [synergy, buff]
+    text: "BattleDrop: Give ALL other MemeFrogs +2 Health."
+    flavor: "June 2014 rule: heals/buffs ALL MemeFrogs on both sides +2 HP."
+    hs2014_analogue: "Coldlight Seer (June 2014: ALL other Murlocs)"
+    meme_origin:
+      summary: "Copium meme boosting frog board durability everywhere."
+      evidence_status: hypothesis
+
+  - id: gn_artillery_drone_rig
+    name: "Backyard Mortar Rig"
+    class: global
+    type: minion
+    cost: 3
+    attack: 1
+    health: 4
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [board, rng]
+    text: "At the start of your turn, deal 2 damage to a random enemy."
+    flavor: "No Mech tag in June 2014—fires 2 damage on turn start if left standing."
+    hs2014_analogue: "Demolisher (no Mech tag in June 2014)"
+    meme_origin:
+      summary: "DIY backyard launcher pinging random targets."
+      evidence_status: hypothesis
+
+  - id: gn_toxic_cobra
+    name: "Passive-Aggressive Viper"
+    class: global
+    type: minion
+    cost: 3
+    attack: 2
+    health: 3
+    tribe: Beast
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [removal, beast]
+    text: "Destroy any minion damaged by this minion."
+    flavor: "One polite 2-damage bite deletes an 8/8 giant."
+    hs2014_analogue: "Emperor Cobra"
+    meme_origin:
+      summary: "Deadly-poison viper trading 2 Attack for any giant."
+      evidence_status: hypothesis
+
+  - id: gn_chaos_mod_spawner
+    name: "Overworked Discord Mod"
+    class: global
+    type: minion
+    cost: 3
+    attack: 1
+    health: 5
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [board, token]
+    text: "At the end of your turn, deal 1 damage to this minion and summon a 1/1 Gremlin."
+    related_tokens: [token_chaos_gremlin]
+    flavor: "Takes 1 sanity damage every evening to spawn another 1/1 gremlin."
+    hs2014_analogue: "Imp Master"
+    meme_origin:
+      summary: "Self-damaging server moderator spawning endless 1/1 chaos tokens."
+      evidence_status: hypothesis
+
+  - id: gn_hungover_marathoner
+    name: "Hungover Marathon Runner"
+    class: global
+    type: minion
+    cost: 3
+    attack: 4
+    health: 7
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [midrange, heal-synergy]
+    text: "BattleDrop: Deal 4 damage to HIMSELF."
+    flavor: "Enters as a 4/3—patch him up back to 4/7 and watch the opponent cry."
+    hs2014_analogue: "Injured Blademaster"
+    meme_origin:
+      summary: "Weekend half-marathon hangover meme arriving 4/3 with 4/7 ceiling."
+      evidence_status: hypothesis
+
+  - id: gn_un_coalition_poacher
+    name: "Coalition Defector Broker"
+    class: global
+    type: minion
+    cost: 3
+    attack: 3
+    health: 3
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [tech, swing]
+    text: "BattleDrop: If your opponent has 4 or more minions, take control of one at random."
+    flavor: "Punishes wide spam boards by recruiting one unit straight across the aisle."
+    hs2014_analogue: "Mind Control Tech"
+    meme_origin:
+      summary: "Anti-swarm 4-minion diplomatic defection meme."
+      evidence_status: hypothesis
+
+  - id: gn_clout_chaser
+    name: "Clout-Chasing Streamer"
+    class: global
+    type: minion
+    cost: 3
+    attack: 2
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [snowball]
+    text: "Whenever you play a card, gain +1/+1."
+    flavor: "Starts at 2/2 and snowballs +1/+1 with every single post."
+    hs2014_analogue: "Questing Adventurer"
+    meme_origin:
+      summary: "Per-card growth streamer snowballing out of control."
+      evidence_status: hypothesis
+
+  - id: gn_spin_doctor_sage
+    name: "Spin-Doctor Consultant"
+    class: global
+    type: minion
+    cost: 4
+    attack: 2
+    health: 5
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [spell-synergy]
+    text: "BattleDrop: Give adjacent minions SpellAmp +1."
+    flavor: "Coaches the guys on both sides how to maximize spell spin."
+    hs2014_analogue: "Ancient Mage"
+    meme_origin:
+      summary: "PR spin consultant boosting adjacent allies' spell reach."
+      evidence_status: hypothesis
+
+  - id: gn_nato_mutual_defense
+    name: "Mutual Defense Pact"
+    class: global
+    type: minion
+    cost: 4
+    attack: 2
+    health: 3
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [buff, taunt, midrange]
+    text: "BattleDrop: Give adjacent minions +1/+1 and TauntWall."
+    flavor: "Drops between two buddies and suddenly both are +1/+1 TauntWalls."
+    hs2014_analogue: "Defender of Argus"
+    meme_origin:
+      summary: "Geopolitical defense-treaty meme armoring both neighbors."
+      evidence_status: hypothesis
+
+  - id: gn_paperwork_dragon
+    name: "Bureaucratic Paper-Trail Dragon"
+    class: global
+    type: minion
+    cost: 4
+    attack: 4
+    health: 1
+    tribe: Dragon
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [midrange, hand-synergy]
+    text: "BattleDrop: Gain +1 Health for each card in your hand."
+    flavor: "4/1 until you count the 8 folders in hand -> instant 4/9 midgame boss."
+    hs2014_analogue: "Twilight Drake"
+    meme_origin:
+      summary: "Massive document stack turning a 4/1 into a 4/10 Dragon."
+      evidence_status: hypothesis
+
+  - id: gn_meme_template_prof
+    name: "Meme-Studies Professor"
+    class: global
+    type: minion
+    cost: 4
+    attack: 3
+    health: 5
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [token, spell-synergy]
+    text: "Whenever you cast a spell, summon a 1/1 Grad Student."
+    related_tokens: [token_grad_student]
+    flavor: "Every spell lecture spawns another unpaid 1/1 Grad Student."
+    hs2014_analogue: "Violet Teacher"
+    meme_origin:
+      summary: "Academic meme-studies professor spawning student tokens per spell."
+      evidence_status: hypothesis
+
+  - id: gn_hazmat_meltdown
+    name: "Biohazard Dumpster Fire"
+    class: global
+    type: minion
+    cost: 5
+    attack: 4
+    health: 4
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [TauntWall, DeathEcho]
+    roles: [taunt, aoe]
+    text: "TauntWall. DeathEcho: Deal 2 damage to ALL characters."
+    flavor: "4/4 TauntWall that takes everyone down 2 HP when it finally explodes."
+    hs2014_analogue: "Abomination"
+    meme_origin:
+      summary: "Viral dumpster-fire gif exploding for 2 across the whole board."
+      evidence_status: hypothesis
+
+  - id: gn_diplomatic_airdrop_dragon
+    name: "Airlift Cargo Dragon"
+    class: global
+    type: minion
+    cost: 5
+    attack: 4
+    health: 4
+    tribe: Dragon
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [SpellAmp, BattleDrop]
+    roles: [draw, spell-synergy, midrange]
+    text: "SpellAmp +1. BattleDrop: Draw a card."
+    flavor: "The 2014 5-drop Swiss army knife: 4/4, +1 SpellAmp, and draws 1."
+    hs2014_analogue: "Azure Drake"
+    meme_origin:
+      summary: "Ubiquitous diplomatic cargo airlift powering 2014 midrange decks."
+      evidence_status: hypothesis
+
+  - id: gn_shadow_lobbyist
+    name: "K-Street Midnight Lobbyist"
+    class: global
+    type: minion
+    cost: 5
+    attack: 4
+    health: 4
+    rarity: rare
+    set: vanilla_2014_classic
+    roles: [draw, combo]
+    text: "Whenever you cast a spell, draw a card."
+    flavor: "June 2014 5-mana miracle engine! Every 0/1-cost bill draws another card."
+    hs2014_analogue: "Gadgetzan Auctioneer (June 2014: 5 mana)"
+    meme_origin:
+      summary: "5-mana spell-cycling lobbyist turning cheap bills into Miracle turns."
+      evidence_status: hypothesis
+
+  - id: gn_stampeding_cybertruck
+    name: "Runaway Shopping Cart"
+    class: global
+    type: minion
+    cost: 5
+    attack: 3
+    health: 5
+    tribe: Beast
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [removal, tech]
+    text: "BattleDrop: Destroy a random enemy minion with 2 or less Attack."
+    flavor: "Wait until Karen sets an enemy's Attack to 1—then flatten them on turn 5!"
+    hs2014_analogue: "Stampeding Kodo"
+    meme_origin:
+      summary: "Unstoppable downhill cart smashing any 2-or-less Attack unit."
+      evidence_status: hypothesis
+
+  - id: gn_private_jet_vip
+    name: "Private-Jet Diplomat"
+    class: global
+    type: minion
+    cost: 6
+    attack: 4
+    health: 2
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [RushLane, GlowShield]
+    roles: [removal, tempo, finisher]
+    text: "RushLane, GlowShield"
+    flavor: "Flies straight in for a free 4-damage value trade behind carbon-offset GlowShield."
+    hs2014_analogue: "Argent Commander"
+    meme_origin:
+      summary: "Davos private-jet hypocritical cameo arriving shielded at 4/2 RushLane."
+      evidence_status: hypothesis
+
+  - id: gn_solar_panel_wall
+    name: "Solar-Powered Sovereign Wall"
+    class: global
+    type: minion
+    cost: 6
+    attack: 4
+    health: 5
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [TauntWall, GlowShield]
+    roles: [taunt, late]
+    text: "TauntWall, GlowShield"
+    flavor: "4/5 fortified perimeter with a shiny solar GlowShield over the gate."
+    hs2014_analogue: "Sunwalker"
+    meme_origin:
+      summary: "Clean-energy fortress guardian soaking two hits for 6 mana."
+      evidence_status: hypothesis
+
+  - id: gn_ghost_account_assassin
+    name: "Burner-Account Assassin"
+    class: global
+    type: minion
+    cost: 7
+    attack: 7
+    health: 5
+    rarity: rare
+    set: vanilla_2014_classic
+    keywords: [ShadowVeil]
+    roles: [finisher, late]
+    text: "ShadowVeil"
+    flavor: "Sits untargetable in ShadowVeil at 7/5 until next turn's 7-damage hit."
+    hs2014_analogue: "Ravenholdt Assassin"
+    meme_origin:
+      summary: "Anonymous 7/5 burner account lurking before lethal."
+      evidence_status: hypothesis
+
+  # =========================================================================
+  # EPIC (10 Cards)
+  # =========================================================================
+  - id: gn_hungry_stork
+    name: "Meme-Purist Fact Crab"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 2
+    tribe: Beast
+    rarity: epic
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [tech]
+    text: "BattleDrop: Destroy a MemeFrog and gain +2/+2."
+    flavor: "Eats a stale frog post for breakfast and turns into a 3/4 on turn 1."
+    hs2014_analogue: "Hungry Crab"
+    meme_origin:
+      summary: "Anti-frog-spam tech crab gaining +2/+2 on meal."
+      evidence_status: hypothesis
+
+  - id: gn_doomsday_clock
+    name: "Doomsday Clock (\"00:00\")"
+    class: global
+    type: minion
+    cost: 2
+    attack: 0
+    health: 7
+    rarity: epic
+    set: vanilla_2014_classic
+    roles: [aoe, control]
+    text: "At the start of your turn, destroy ALL minions."
+    flavor: "Ticks quietly at 0/7—deal with it now or the whole board resets at dawn."
+    hs2014_analogue: "Doomsayer"
+    meme_origin:
+      summary: "Bulletin of Atomic Scientists Doomsday Clock meme wiping the board."
+      evidence_status: verified
+
+  - id: gn_icc_warrant
+    name: "ICC Arrest Warrant"
+    class: global
+    type: minion
+    cost: 3
+    attack: 4
+    health: 2
+    rarity: epic
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [removal, tech]
+    text: "BattleDrop: Destroy a minion with an Attack of 7 or more."
+    flavor: "June 2014 3-mana BGH! Leaves small fry alone—arrests 7+ Attack titans on sight."
+    hs2014_analogue: "Big Game Hunter (June 2014: 3 mana)"
+    meme_origin:
+      summary: "International tribunal warrant joke deleting 7+ Attack bosses."
+      evidence_status: hypothesis
+
+  - id: gn_bubble_popper_auditor
+    name: "Short-Seller Auditor"
+    class: global
+    type: minion
+    cost: 3
+    attack: 3
+    health: 3
+    rarity: epic
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [tech, swing]
+    text: "BattleDrop: All minions lose GlowShield. Gain +3/+3 for each Shield lost."
+    flavor: "Pops every GlowShield on board and cashes out at 6/6 or 9/9."
+    hs2014_analogue: "Blood Knight"
+    meme_origin:
+      summary: "Short-seller popping hype bubbles for +3/+3 per shield."
+      evidence_status: hypothesis
+
+  - id: gn_frog_mod_king
+    name: "Discord Frog Mod"
+    class: global
+    type: minion
+    cost: 3
+    attack: 3
+    health: 3
+    tribe: MemeFrog
+    rarity: epic
+    set: vanilla_2014_classic
+    roles: [synergy, lord]
+    text: "ALL other MemeFrogs have +2/+1."
+    flavor: "June 2014 rule: grants +2/+1 to ALL other MemeFrogs across both boards."
+    hs2014_analogue: "Murloc Warleader (June 2014: ALL +2/+1)"
+    meme_origin:
+      summary: "Frog-server administrator pumping every frog's Attack and Health."
+      evidence_status: hypothesis
+
+  - id: gn_yacht_club_commodore
+    name: "Offshore Yacht Commodore"
+    class: global
+    type: minion
+    cost: 3
+    attack: 3
+    health: 3
+    tribe: Pirate
+    rarity: epic
+    set: vanilla_2014_classic
+    roles: [synergy, lord]
+    text: "Your other Pirates have +1/+1."
+    flavor: "Cayman-registered 3/3 boosting your crew +1/+1."
+    hs2014_analogue: "Southsea Captain"
+    meme_origin:
+      summary: "Tax-haven yacht club buffing allied Pirates."
+      evidence_status: hypothesis
+
+  - id: gn_deepfake_impersonator
+    name: "AI Deepfake Clone"
+    class: global
+    type: minion
+    cost: 5
+    attack: 3
+    health: 3
+    rarity: epic
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [copy, swing]
+    text: "BattleDrop: Choose a minion and become a copy of it."
+    flavor: "Why play your own Legendary when you can deepfake Donald Trump or Ragnaros for 5?"
+    hs2014_analogue: "Faceless Manipulator"
+    meme_origin:
+      summary: "Viral AI voice/video deepfake cloning any minion on the board."
+      evidence_status: hypothesis
+
+  - id: gn_mega_music_festival
+    name: "Overcrowded Festival Crowd"
+    class: global
+    type: minion
+    cost: 10
+    attack: 8
+    health: 8
+    rarity: epic
+    set: vanilla_2014_classic
+    roles: [late, board-synergy]
+    text: "Costs (1) less for each other minion on the battlefield."
+    flavor: "Pack both boards full of tokens and drop an 8/8 giant for almost free."
+    hs2014_analogue: "Sea Giant"
+    meme_origin:
+      summary: "Packed festival crowd scaling down in cost with board density."
+      evidence_status: hypothesis
+
+  - id: gn_handlock_dossier_stack
+    name: "Overstuffed Diplomatic Briefcase"
+    class: global
+    type: minion
+    cost: 12
+    attack: 8
+    health: 8
+    rarity: epic
+    set: vanilla_2014_classic
+    roles: [late, hand-synergy]
+    text: "Costs (1) less for each other card in your hand."
+    flavor: "Hoard 9 cards, slap down an 8/8 on turn 4."
+    hs2014_analogue: "Mountain Giant"
+    meme_origin:
+      summary: "Heavy classified-briefcase stack dropping cheaper with giant hands."
+      evidence_status: hypothesis
+
+  - id: gn_bailout_too_giant
+    name: "Emergency Sovereign Debt Bomb"
+    class: global
+    type: minion
+    cost: 20
+    attack: 8
+    health: 8
+    rarity: epic
+    set: vanilla_2014_classic
+    roles: [comeback, giant]
+    text: "Costs (1) less for each damage your hero has taken."
+    flavor: "June 2014 20-mana cost! Drops for 0 mana when your hero hits 10 Health."
+    hs2014_analogue: "Molten Giant (June 2014: 20 mana)"
+    meme_origin:
+      summary: "Crisis-driven 8/8 emergency giant unlocked when health drops low."
+      evidence_status: hypothesis
+
+  # =========================================================================
+  # LEGENDARY (24 Cards)
+  # =========================================================================
+  - id: gn_anonymous_whistleblower
+    name: "Anonymous Whistleblower"
+    class: global
+    type: minion
+    cost: 2
+    attack: 1
+    health: 1
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [SpellAmp, DeathEcho]
+    roles: [spell-synergy, draw]
+    text: "SpellAmp +1. DeathEcho: Draw a card."
+    flavor: "Tiny 1/1 stats, boosts every leak spell by +1, drops one last file when silenced."
+    hs2014_analogue: "Bloodmage Thalnos"
+    meme_origin:
+      summary: "Low-profile whistleblower amplifying media spells and leaving a document."
+      evidence_status: hypothesis
+
+  - id: gn_wikileaks_mirror
+    name: "Leaked Group-Chat Archive"
+    class: global
+    type: minion
+    cost: 2
+    attack: 0
+    health: 4
+    rarity: legendary
+    set: vanilla_2014_classic
+    roles: [meme, value]
+    text: "Whenever a player casts a spell, put a copy into the other player's hand."
+    flavor: "Forwards every single spell screenshot straight to the rival group chat."
+    hs2014_analogue: "Lorewalker Cho"
+    meme_origin:
+      summary: "WikiLeaks / chat-screenshot leak trope mirroring every spell."
+      evidence_status: hypothesis
+
+  - id: gn_open_mic_promise
+    name: "Zero-Regulation Campaign Promise"
+    class: global
+    type: minion
+    cost: 2
+    attack: 4
+    health: 4
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [meme, early]
+    text: "BattleDrop: Enemy spells cost (0) next turn."
+    flavor: "A 4/4 on turn 2—until the opponent dumps 18 mana of free spells in your face."
+    hs2014_analogue: "Millhouse Manastorm"
+    meme_origin:
+      summary: "Classic reckless turn-2 overpromise backfiring gloriously."
+      evidence_status: hypothesis
+
+  - id: gn_foia_request_clerk
+    name: "FOIA Clerk (\"50/50 Maybe Later\")"
+    class: global
+    type: minion
+    cost: 2
+    attack: 0
+    health: 4
+    rarity: legendary
+    set: vanilla_2014_classic
+    roles: [draw, early]
+    text: "At the start of your turn, you have a 50% chance to draw an extra card."
+    flavor: "June 2014 start-of-turn version! Half the time your FOIA form actually arrives."
+    hs2014_analogue: "Nat Pagle (June 2014: start-of-turn 50%)"
+    meme_origin:
+      summary: "Freedom of Information paperwork coin-flip meme."
+      evidence_status: hypothesis
+
+  - id: gn_gorilla_diplomat
+    name: "Banana Republic Envoy"
+    class: global
+    type: minion
+    cost: 3
+    attack: 5
+    health: 5
+    tribe: Beast
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [tempo, meme]
+    text: "BattleDrop: Give your opponent 2 Bananas."
+    related_tokens: [token_bananas]
+    flavor: "Huge 5/5 for 3 mana—leaves your opponent holding two diplomatic Bananas."
+    hs2014_analogue: "King Mukla"
+    meme_origin:
+      summary: "Over-sized 3-drop gifting opponent two buff Bananas (pairs with Divine Favor!)."
+      evidence_status: hypothesis
+
+  - id: gn_random_pr_rebrand
+    name: "Chaos PR Rebrand"
+    class: global
+    type: minion
+    cost: 3
+    attack: 3
+    health: 3
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [rng, tech]
+    text: "BattleDrop: Transform another random minion into a 5/5 T-Rex or a 1/1 Pigeon."
+    related_tokens: [token_chaos_trex, token_chaos_pigeon]
+    flavor: "June 2014 3/3 stats! Either turns a 1/1 into a T-Rex or nerfs Putin into a 1/1 Pigeon."
+    hs2014_analogue: "Tinkmaster Overspark (June 2014: 3/3 random)"
+    meme_origin:
+      summary: "Unpredictable corporate rebrand roulette turning someone into a T-Rex or Pigeon."
+      evidence_status: hypothesis
+
+  - id: gn_viral_speedrunner
+    name: "LEEROY! (Unannounced Stunt)"
+    class: global
+    type: minion
+    cost: 4
+    attack: 6
+    health: 2
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [RushLane, BattleDrop]
+    roles: [finisher, aggro]
+    text: "RushLane. BattleDrop: Summon two 1/1 Angry Protesters for your opponent."
+    related_tokens: [token_angry_protester]
+    flavor: "June 2014 4-mana 6/2! Crashes through the gate for 6 and spawns two angry protesters."
+    hs2014_analogue: "Leeroy Jenkins (June 2014: 4 mana 6/2)"
+    meme_origin:
+      summary: "Iconic 2005/2014 'At least I have chicken' blitz meme at classic 4-mana cost."
+      evidence_status: verified
+
+  - id: gn_privateer_admiral
+    name: "Flag-of-Convenience Admiral"
+    class: global
+    type: minion
+    cost: 5
+    attack: 5
+    health: 4
+    tribe: Pirate
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [weapon-synergy]
+    text: "BattleDrop: Give your weapon +1/+1."
+    flavor: "Re-flags your weapon in Panama for +1 Attack and +1 Durability."
+    hs2014_analogue: "Captain Greenskin"
+    meme_origin:
+      summary: "Maritime flag-of-convenience buffing your equipped weapon."
+      evidence_status: hypothesis
+
+  - id: gn_museum_curator
+    name: "British Museum Curator (\"Belongs in London\")"
+    class: global
+    type: minion
+    cost: 5
+    attack: 5
+    health: 4
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [tech, draw]
+    text: "BattleDrop: Destroy your opponent's weapon and draw cards equal to its Durability."
+    flavor: "\"That's a lovely AK-47. It belongs in a museum.\" Confiscates it and draws 2."
+    hs2014_analogue: "Harrison Jones"
+    meme_origin:
+      summary: "Viral 'That belongs in a museum' / British Museum artifact meme."
+      evidence_status: verified
+
+  - id: gn_political_dynasty
+    name: "Political Dynasty (Senior & Junior)"
+    class: global
+    type: minion
+    cost: 6
+    attack: 4
+    health: 5
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [DeathEcho]
+    roles: [sticky, midrange, value]
+    text: "DeathEcho: Summon a 4/5 Nepo Heir."
+    related_tokens: [token_nepo_heir]
+    flavor: "Term-limit the 4/5 Senior, and his 4/5 Nepo Heir immediately inherits the exact seat."
+    hs2014_analogue: "Cairne Bloodhoof"
+    meme_origin:
+      summary: "Global political-dynasty / nepo-baby succession meme."
+      evidence_status: hypothesis
+
+  - id: gn_troll_farm_boss
+    name: "Bot-Farm Server Rack"
+    class: global
+    type: minion
+    cost: 6
+    attack: 4
+    health: 4
+    rarity: legendary
+    set: vanilla_2014_classic
+    roles: [board, token, late]
+    text: "At the end of your turn, summon a 2/2 Bot Account with TauntWall."
+    related_tokens: [token_bot_account]
+    flavor: "Every evening cranks out another 2/2 reply-bot shield."
+    hs2014_analogue: "Hogger"
+    meme_origin:
+      summary: "Endless social-media bot-factory spawning 2/2 TauntWalls."
+      evidence_status: hypothesis
+
+  - id: gn_crypto_exchange_founder
+    name: "Shitcoin Minting Founder"
+    class: global
+    type: minion
+    cost: 6
+    attack: 7
+    health: 5
+    tribe: Demon
+    rarity: legendary
+    set: vanilla_2014_classic
+    roles: [token, late]
+    text: "Whenever you play a card, summon a 2/1 Gas-Fee Token."
+    related_tokens: [token_gas_fee]
+    flavor: "Every card you touch mints a fresh 2/1 coin onto the board."
+    hs2014_analogue: "Illidan Stormrage"
+    meme_origin:
+      summary: "Serial token-launcher minting 2/1 coins on every play."
+      evidence_status: hypothesis
+
+  - id: gn_color_revolution
+    name: "Intelligence Asset (\"Double Agent\")"
+    class: global
+    type: minion
+    cost: 6
+    attack: 5
+    health: 5
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [DeathEcho]
+    roles: [swing, control, late]
+    text: "DeathEcho: Take control of a random enemy minion."
+    flavor: "June 2014 6-mana classic! Take her down and your best unit defects."
+    hs2014_analogue: "Sylvanas Windrunner"
+    meme_origin:
+      summary: "Cold-war spy defection trope flipping an enemy minion on death."
+      evidence_status: hypothesis
+
+  - id: gn_white_elephant_project
+    name: "Debt-Trap Megaproject"
+    class: global
+    type: minion
+    cost: 6
+    attack: 9
+    health: 7
+    tribe: Beast
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [DeathEcho]
+    roles: [threat]
+    text: "DeathEcho: Summon a 3/3 Sovereign Bailout for your opponent."
+    related_tokens: [token_sovereign_bailout]
+    flavor: "Massive 9/7 flex—when it collapses, leaves the opponent with a 3/3."
+    hs2014_analogue: "The Beast"
+    meme_origin:
+      summary: "Over-built vanity megaproject meme."
+      evidence_status: hypothesis
+
+  - id: gn_border_wall_demolition
+    name: "Wrecking-Ball Inspector"
+    class: global
+    type: minion
+    cost: 6
+    attack: 4
+    health: 5
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [tech, removal]
+    text: "BattleDrop: Destroy an enemy minion with TauntWall."
+    flavor: "Hard-counters Donald Trump or Sunwalker in a single demolition swing."
+    hs2014_analogue: "The Black Knight"
+    meme_origin:
+      summary: "Anti-TauntWall demolition meme."
+      evidence_status: hypothesis
+
+  - id: gn_global_heatwave
+    name: "Global Heatwave Alert"
+    class: global
+    type: minion
+    cost: 7
+    attack: 7
+    health: 5
+    rarity: legendary
+    set: vanilla_2014_classic
+    roles: [aoe, late]
+    text: "At the end of your turn, deal 2 damage to ALL other characters."
+    flavor: "No Elemental tag in June 2014—melts every 2-HP token on both sides every turn."
+    hs2014_analogue: "Baron Geddon (no Elemental tag in June 2014)"
+    meme_origin:
+      summary: "Record-summer heatwave meme baking everyone for 2 every turn."
+      evidence_status: hypothesis
+
+  - id: gn_compounding_gdp_bubble
+    name: "Compounding AI Hype Bubble"
+    class: global
+    type: minion
+    cost: 8
+    attack: 7
+    health: 7
+    rarity: legendary
+    set: vanilla_2014_classic
+    roles: [late, snowball]
+    text: "At the end of each turn, gain +1/+1."
+    flavor: "Gains +1/+1 valuation on BOTH players' turns until BGH/ICC shows up."
+    hs2014_analogue: "Gruul"
+    meme_origin:
+      summary: "Runaway tech-valuation bubble inflating every single turn."
+      evidence_status: hypothesis
+
+  - id: gn_un_security_veto
+    name: "UN Security Council Veto"
+    class: global
+    type: minion
+    cost: 8
+    attack: 8
+    health: 8
+    rarity: legendary
+    set: vanilla_2014_classic
+    roles: [finisher, late]
+    text: "Can't Attack. At the end of your turn, deal 8 damage to a random enemy."
+    flavor: "No Elemental tag in June 2014. Sits in Geneva, refuses to fight directly, drops 8 random damage."
+    hs2014_analogue: "Ragnaros the Firelord (no Elemental tag in June 2014)"
+    meme_origin:
+      summary: "Security Council veto power firing 8 random sanction damage every turn."
+      evidence_status: hypothesis
+
+  - id: gn_imf_bailout_reset
+    name: "IMF Structural Adjustment"
+    class: global
+    type: minion
+    cost: 9
+    attack: 8
+    health: 8
+    tribe: Dragon
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [finisher, heal, late]
+    text: "BattleDrop: Set a hero's remaining Health to 15."
+    flavor: "Slashes a 30-HP superpower to 15—or rescues a dying hero back up to 15."
+    hs2014_analogue: "Alexstrasza"
+    meme_origin:
+      summary: "IMF austerity/bailout reset meme setting any hero straight to 15 HP."
+      evidence_status: hypothesis
+
+  - id: gn_orbital_laser_dragon
+    name: "5G Satellite Overlord"
+    class: global
+    type: minion
+    cost: 9
+    attack: 4
+    health: 12
+    tribe: Dragon
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [SpellAmp]
+    roles: [spell-synergy, late]
+    text: "SpellAmp +5"
+    flavor: "4/12 orbit monster turning 1-mana spells into orbital strikes."
+    hs2014_analogue: "Malygos"
+    meme_origin:
+      summary: "Space-laser conspiracy meme giving +5 SpellAmp."
+      evidence_status: hypothesis
+
+  - id: gn_tiktok_attention_span
+    name: "15-Second TikTok Timer"
+    class: global
+    type: minion
+    cost: 9
+    attack: 8
+    health: 8
+    tribe: Dragon
+    rarity: legendary
+    set: vanilla_2014_classic
+    roles: [meme, late]
+    text: "Players only have 15 seconds to take their turns."
+    flavor: "Burns the rope immediately—no time for math, swipe faster."
+    hs2014_analogue: "Nozdormu"
+    meme_origin:
+      summary: "Short-form video attention-span joke shrinking turn timers to 15s."
+      evidence_status: hypothesis
+
+  - id: gn_flash_mob_organizer
+    name: "Viral Flash-Mob Drone Swarm"
+    class: global
+    type: minion
+    cost: 9
+    attack: 8
+    health: 8
+    tribe: Dragon
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [board, late]
+    text: "BattleDrop: Summon 1/1 Sky Drones until your side of the battlefield is full."
+    related_tokens: [token_sky_drone]
+    flavor: "Fills every open board slot with a synchronized 1/1 light show."
+    hs2014_analogue: "Onyxia"
+    meme_origin:
+      summary: "City-skyline drone swarm show filling all 7 board slots."
+      evidence_status: hypothesis
+
+  - id: gn_davos_forum
+    name: "Davos World Economic Forum"
+    class: global
+    type: minion
+    cost: 9
+    attack: 4
+    health: 12
+    tribe: Dragon
+    rarity: legendary
+    set: vanilla_2014_classic
+    roles: [value, late]
+    text: "At the end of your turn, draw a Davos Policy Card."
+    related_tokens: [token_davos_dream, token_davos_drake, token_davos_sister, token_davos_nightmare, token_davos_awakens]
+    flavor: "4/12 untouchable summit printing absurd global policy cards every turn."
+    hs2014_analogue: "Ysera"
+    meme_origin:
+      summary: "Davos panel meme dispensing overpowered exclusive policy cards."
+      evidence_status: hypothesis
+
+  - id: gn_asteroid_reset
+    name: "2020 Season Finale Asteroid"
+    class: global
+    type: minion
+    cost: 10
+    attack: 12
+    health: 12
+    tribe: Dragon
+    rarity: legendary
+    set: vanilla_2014_classic
+    keywords: [BattleDrop]
+    roles: [finisher, aoe, late]
+    text: "BattleDrop: Destroy all other minions and discard your hand."
+    flavor: "12/12 apocalypse button. Deletes the entire board and both players' plans."
+    hs2014_analogue: "Deathwing"
+    meme_origin:
+      summary: "'Giant Asteroid 2020' doom-meme as last-resort 12/12 board wipe."
+      evidence_status: hypothesis
+
+  # =========================================================================
+  # CLASSIC NEUTRAL TOKENS (Uncollectible)
+  # =========================================================================
+  - id: token_cracked_screen
+    name: "Cracked Screen"
+    class: global
+    type: minion
+    cost: 1
+    attack: 2
+    health: 1
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Damaged Golem"
+    meme_origin:
+      summary: "2/1 token left when Nokia 3310 dies (no Mech tag in June 2014)."
+      evidence_status: hypothesis
+
+  - id: token_chaos_gremlin
+    name: "Reply Gremlin"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 1
+    tribe: Demon
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Imp"
+    meme_origin:
+      summary: "1/1 Demon token summoned by Overworked Discord Mod."
+      evidence_status: hypothesis
+
+  - id: token_grad_student
+    name: "Grad Student"
+    class: global
+    type: minion
+    cost: 0
+    attack: 1
+    health: 1
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Violet Apprentice"
+    meme_origin:
+      summary: "1/1 token summoned by Meme-Studies Professor."
+      evidence_status: hypothesis
+
+  - id: token_intern_assistant
+    name: "Tour Assistant"
+    class: global
+    type: minion
+    cost: 1
+    attack: 2
+    health: 2
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Squire"
+    meme_origin:
+      summary: "2/2 token summoned by Double-Decker Tour Guide."
+      evidence_status: hypothesis
+
+  - id: token_bananas
+    name: "Diplomatic Bananas"
+    class: global
+    type: spell
+    cost: 1
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token, buff]
+    text: "Give a minion +1/+1."
+    hs2014_analogue: "Bananas"
+    meme_origin:
+      summary: "1-mana +1/+1 buff gifted by Banana Republic Envoy."
+      evidence_status: hypothesis
+
+  - id: token_chaos_trex
+    name: "Rebrand T-Rex"
+    class: global
+    type: minion
+    cost: 5
+    attack: 5
+    health: 5
+    tribe: Beast
+    rarity: common
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Devilsaur"
+    meme_origin:
+      summary: "5/5 high-roll outcome from Chaos PR Rebrand."
+      evidence_status: hypothesis
+
+  - id: token_chaos_pigeon
+    name: "Rebrand Pigeon"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 1
+    tribe: Beast
+    rarity: common
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Squirrel"
+    meme_origin:
+      summary: "1/1 low-roll outcome from Chaos PR Rebrand."
+      evidence_status: hypothesis
+
+  - id: token_angry_protester
+    name: "Angry Protester"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 1
+    rarity: common
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Whelp"
+    meme_origin:
+      summary: "1/1 token summoned for opponent by LEEROY! (Unannounced Stunt)."
+      evidence_status: hypothesis
+
+  - id: token_nepo_heir
+    name: "Nepo Heir"
+    class: global
+    type: minion
+    cost: 4
+    attack: 4
+    health: 5
+    rarity: legendary
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Baine Bloodhoof"
+    meme_origin:
+      summary: "4/5 successor token spawned when Political Dynasty dies."
+      evidence_status: hypothesis
+
+  - id: token_bot_account
+    name: "Bot Account"
+    class: global
+    type: minion
+    cost: 2
+    attack: 2
+    health: 2
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    keywords: [TauntWall]
+    roles: [token, taunt]
+    text: "TauntWall"
+    hs2014_analogue: "Gnoll"
+    meme_origin:
+      summary: "2/2 TauntWall bot spawned by Bot-Farm Server Rack."
+      evidence_status: hypothesis
+
+  - id: token_gas_fee
+    name: "Gas-Fee Token"
+    class: global
+    type: minion
+    cost: 1
+    attack: 2
+    health: 1
+    rarity: common
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Flame of Azzinoth"
+    meme_origin:
+      summary: "2/1 token minted by Shitcoin Minting Founder."
+      evidence_status: hypothesis
+
+  - id: token_sovereign_bailout
+    name: "Defaulted Contractor"
+    class: global
+    type: minion
+    cost: 2
+    attack: 3
+    health: 3
+    rarity: legendary
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Finkle Einhorn"
+    meme_origin:
+      summary: "3/3 token left for opponent when Debt-Trap Megaproject dies."
+      evidence_status: hypothesis
+
+  - id: token_sky_drone
+    name: "Sky Drone"
+    class: global
+    type: minion
+    cost: 1
+    attack: 1
+    health: 1
+    tribe: Dragon
+    rarity: common
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Whelp (Onyxia)"
+    meme_origin:
+      summary: "1/1 Dragon token summoned by Viral Flash-Mob Drone Swarm."
+      evidence_status: hypothesis
+
+  - id: token_davos_dream
+    name: "Offshore Tax Bounce"
+    class: global
+    type: spell
+    cost: 0
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token, tempo]
+    text: "Return a minion to its owner's hand."
+    hs2014_analogue: "Dream"
+    meme_origin:
+      summary: "Davos policy card bouncing any minion."
+      evidence_status: hypothesis
+
+  - id: token_davos_drake
+    name: "Tax-Exempt Jetliner"
+    class: global
+    type: minion
+    cost: 4
+    attack: 7
+    health: 6
+    tribe: Dragon
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token]
+    text: ""
+    hs2014_analogue: "Emerald Drake"
+    meme_origin:
+      summary: "Over-statted 4-mana 7/6 Davos policy card."
+      evidence_status: hypothesis
+
+  - id: token_davos_sister
+    name: "UN Special Rapporteur"
+    class: global
+    type: minion
+    cost: 3
+    attack: 3
+    health: 5
+    rarity: common
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    keywords: [SpellDodge]
+    roles: [token]
+    text: "Can't be targeted by spells or Hero Powers."
+    hs2014_analogue: "Laughing Sister"
+    meme_origin:
+      summary: "3/5 untargetable Davos envoy token."
+      evidence_status: hypothesis
+
+  - id: token_davos_nightmare
+    name: "Hyperinflation Stimulus"
+    class: global
+    type: spell
+    cost: 0
+    rarity: free
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token, buff]
+    text: "Give a minion +5/+5. At the start of your next turn, destroy it."
+    hs2014_analogue: "Nightmare"
+    meme_origin:
+      summary: "0-mana +5/+5 boom followed by start-of-turn crash."
+      evidence_status: hypothesis
+
+  - id: token_davos_awakens
+    name: "Global Market Correction"
+    class: global
+    type: spell
+    cost: 2
+    rarity: common
+    set: vanilla_2014_classic
+    collectible: false
+    token: true
+    roles: [token, aoe]
+    text: "Deal 5 damage to all characters except Davos World Economic Forum."
+    hs2014_analogue: "Ysera Awakens"
+    meme_origin:
+      summary: "2-mana 5-damage board shock sparing Davos itself."
+      evidence_status: hypothesis
