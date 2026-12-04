@@ -1,0 +1,190 @@
+{
+  "ruleset_id": "hs2014-core-inspired-v0",
+  "matchup": "us_vanilla_paladin_vs_ru_vanilla_warrior",
+  "us_deck": {
+    "classId": "us",
+    "hero": "Uncle Sam in Aviators",
+    "hero_power": "hp_us_export_democracy",
+    "cards": [
+      {
+        "id": "us_economic_sanctions",
+        "copies": 1
+      },
+      {
+        "id": "us_secret_service_dive",
+        "copies": 1
+      },
+      {
+        "id": "us_too_big_to_fail",
+        "copies": 1
+      },
+      {
+        "id": "us_tsa_security_check",
+        "copies": 1
+      },
+      {
+        "id": "us_billboard_injury_lawyer",
+        "copies": 1
+      },
+      {
+        "id": "us_declaration_of_equality",
+        "copies": 2
+      },
+      {
+        "id": "gn_gaslight_commenter",
+        "copies": 2
+      },
+      {
+        "id": "us_suburban_hoa_karen",
+        "copies": 2
+      },
+      {
+        "id": "us_pentagon_defense_budget",
+        "copies": 1
+      },
+      {
+        "id": "gn_investigative_journalist",
+        "copies": 2
+      },
+      {
+        "id": "gn_street_food_cart",
+        "copies": 2
+      },
+      {
+        "id": "gn_icc_warrant",
+        "copies": 1
+      },
+      {
+        "id": "us_did_someone_say_oil",
+        "copies": 2
+      },
+      {
+        "id": "us_lifted_ford_f150",
+        "copies": 2
+      },
+      {
+        "id": "us_amazon_prime_same_day",
+        "copies": 1
+      },
+      {
+        "id": "us_american_portion_sizes",
+        "copies": 1
+      },
+      {
+        "id": "gn_schengen_border_officer",
+        "copies": 2
+      },
+      {
+        "id": "us_fourth_of_july_fireworks",
+        "copies": 1
+      },
+      {
+        "id": "gn_political_dynasty",
+        "copies": 1
+      },
+      {
+        "id": "us_money_printer_go_brrr",
+        "copies": 1
+      },
+      {
+        "id": "us_trump_big_beautiful_wall",
+        "copies": 1
+      },
+      {
+        "id": "gn_un_security_veto",
+        "copies": 1
+      }
+    ]
+  },
+  "ru_deck": {
+    "classId": "ru",
+    "hero": "Joseph Stalin",
+    "hero_power": "hp_ru_general_winter",
+    "cards": [
+      {
+        "id": "ru_gulag_motivational_poster",
+        "copies": 1
+      },
+      {
+        "id": "ru_kgb_visit",
+        "copies": 2
+      },
+      {
+        "id": "ru_chernobyl_safety_test",
+        "copies": 2
+      },
+      {
+        "id": "ru_iron_curtain_drop",
+        "copies": 2
+      },
+      {
+        "id": "ru_ak47",
+        "copies": 2
+      },
+      {
+        "id": "ru_babushka_cabbage_leaf",
+        "copies": 2
+      },
+      {
+        "id": "ru_slavic_girlfriend",
+        "copies": 2
+      },
+      {
+        "id": "ru_siberia_gulag_sentence",
+        "copies": 1
+      },
+      {
+        "id": "ru_cozy_neighbourhood",
+        "copies": 2
+      },
+      {
+        "id": "gn_investigative_journalist",
+        "copies": 2
+      },
+      {
+        "id": "gn_icc_warrant",
+        "copies": 1
+      },
+      {
+        "id": "ru_blyat_mobile_lada_driver",
+        "copies": 1
+      },
+      {
+        "id": "ru_gopnik_squatting_in_adidas",
+        "copies": 2
+      },
+      {
+        "id": "ru_oligarch_auction",
+        "copies": 1
+      },
+      {
+        "id": "gn_diplomatic_airdrop_dragon",
+        "copies": 1
+      },
+      {
+        "id": "gn_deepfake_impersonator",
+        "copies": 1
+      },
+      {
+        "id": "gn_museum_curator",
+        "copies": 1
+      },
+      {
+        "id": "gn_global_heatwave",
+        "copies": 1
+      },
+      {
+        "id": "ru_st_petersburg_troll_factory",
+        "copies": 1
+      },
+      {
+        "id": "ru_putin_on_a_bear",
+        "copies": 1
+      },
+      {
+        "id": "gn_imf_bailout_reset",
+        "copies": 1
+      }
+    ]
+  }
+}
