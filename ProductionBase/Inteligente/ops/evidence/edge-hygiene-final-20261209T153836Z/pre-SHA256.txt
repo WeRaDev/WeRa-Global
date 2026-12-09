@@ -1,0 +1,2 @@
+43c8e59e65af352aa85bc3734e41a8ee446ef1f7ccb3cde5cf12f3a9ed870f7c  /home/wera-admin/cloudflared-frank/config.yml
+8c79c13dbffed24ce4976a6775c5fc92ed7f3df491c51a53b3217fd229502dea  /data/wera-sites/cloudflared/config.yml

@@ -1,0 +1,114 @@
+# Frank multi-website + filantropia probe + InCity
+tunnel: 1264ee64-e380-40d2-991e-6b76dfe55960
+credentials-file:  ***REDACTED*
+protocol: http2
+edge-ip-version: "4"
+ha-connections: 2
+ingress:
+  - hostname: odoo-frank.wera.global
+    service: http://127.0.0.1:8069
+    originRequest:
+      httpHostHeader: filantropiasolar.pt
+      connectTimeout: 10s
+  - hostname: www.invisiblecity.site
+    service: http://127.0.0.1:8073
+    originRequest:
+      httpHostHeader: www.invisiblecity.site
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: invisiblecity.site
+    service: http://127.0.0.1:8073
+    originRequest:
+      httpHostHeader: www.invisiblecity.site
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: invisiblecity.wera.global
+    service: http://127.0.0.1:8073
+    originRequest:
+      httpHostHeader: www.invisiblecity.site
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: www.invisiblecity.wera.global
+    service: http://127.0.0.1:8073
+    originRequest:
+      httpHostHeader: www.invisiblecity.site
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: www.wera.global
+    service: http://127.0.0.1:8070
+    originRequest:
+      httpHostHeader: www.wera.global
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: wera.global
+    service: http://127.0.0.1:8070
+    originRequest:
+      httpHostHeader: www.wera.global
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: www.inteligente.site
+    service: http://127.0.0.1:8070
+    originRequest:
+      httpHostHeader: www.inteligente.site
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: inteligente.site
+    service: http://127.0.0.1:8070
+    originRequest:
+      httpHostHeader: www.inteligente.site
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: www.fonsecagardens.pt
+    service: http://127.0.0.1:8070
+    originRequest:
+      httpHostHeader: www.fonsecagardens.pt
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: fonsecagardens.pt
+    service: http://127.0.0.1:8070
+    originRequest:
+      httpHostHeader: www.fonsecagardens.pt
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: inteligente.wera.global
+    service: http://127.0.0.1:8070
+    originRequest:
+      httpHostHeader: www.inteligente.site
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: fonseca.wera.global
+    service: http://127.0.0.1:8070
+    originRequest:
+      httpHostHeader: www.fonsecagardens.pt
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: gardens.wera.global
+    service: http://127.0.0.1:8070
+    originRequest:
+      httpHostHeader: www.fonsecagardens.pt
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - hostname: incity-staging.wera.global
+    service: http://127.0.0.1:8074
+    originRequest:
+      httpHostHeader: incity-staging.wera.global
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - service: http_status:503
+---
+odoo-frank.wera.global -> http://127.0.0.1:8069
+www.invisiblecity.site -> http://127.0.0.1:8073
+invisiblecity.site -> http://127.0.0.1:8073
+invisiblecity.wera.global -> http://127.0.0.1:8073
+www.invisiblecity.wera.global -> http://127.0.0.1:8073
+www.wera.global -> http://127.0.0.1:8070
+wera.global -> http://127.0.0.1:8070
+www.inteligente.site -> http://127.0.0.1:8070
+inteligente.site -> http://127.0.0.1:8070
+www.fonsecagardens.pt -> http://127.0.0.1:8070
+fonsecagardens.pt -> http://127.0.0.1:8070
+inteligente.wera.global -> http://127.0.0.1:8070
+fonseca.wera.global -> http://127.0.0.1:8070
+gardens.wera.global -> http://127.0.0.1:8070
+incity-staging.wera.global -> http://127.0.0.1:8074
+*default* -> http_status:503

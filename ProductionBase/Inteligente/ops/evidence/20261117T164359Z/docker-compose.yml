@@ -1,0 +1,41 @@
+name: wera-sites
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: wera-sites-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: "m9dZu7ywy9kthQHpxPFebkV9tBoaW4J"
+      POSTGRES_DB: postgres
+    volumes:
+      - wera_sites_pg:/var/lib/postgresql/data
+    networks: [wera-sites-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  odoo:
+    image: filantropia-odoo:19.0
+    container_name: wera-sites-odoo
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8070:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: "m9dZu7ywy9kthQHpxPFebkV9tBoaW4J"
+    volumes:
+      - /data/wera-sites/odoo.conf:/etc/odoo/odoo.conf:ro
+      - /data/wera-sites/addons:/mnt/extra-addons:ro
+      - /data/wera-sites/filestore:/var/lib/odoo
+    networks: [wera-sites-net]
+networks:
+  wera-sites-net:
+    driver: bridge
+volumes:
+  wera_sites_pg:

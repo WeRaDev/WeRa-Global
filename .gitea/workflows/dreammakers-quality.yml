@@ -1,0 +1,35 @@
+name: dreammakers-quality
+"on":
+  pull_request:
+    paths:
+      - "ProductionBase/DreamMakers/**"
+      - "ProductionBase/repos.yaml"
+      - ".gitea/workflows/dreammakers-quality.yml"
+  push:
+    branches: [main, "feat/**", "fix/**", "chore/**"]
+    paths:
+      - "ProductionBase/DreamMakers/**"
+      - "ProductionBase/repos.yaml"
+      - ".gitea/workflows/dreammakers-quality.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-and-synthetic:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ProductionBase/DreamMakers
+    steps:
+      # Align with productionbase-registry-validate: no private token required.
+      # AGENT_BASELINE_READ_TOKEN is not configured on this Gitea and broke checkout.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          github-server-url: http://host.docker.internal:3000
+          persist-credentials: false
+          submodules: false
+      - name: Require Python 3.11 or newer
+        run: python3 -B -I -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)"
+      - name: Check tooling syntax and run synthetic-only quality tests
+        run: python3 -B -I ci/check_source.py --root . --tests

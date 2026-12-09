@@ -1,0 +1,19 @@
+/data/wera-sites/cloudflared/:
+total 12
+drwxr-xr-x 2 root root 4096 Oct 17 22:15 .
+drwxr-xr-x 9 root root 4096 Oct 16 13:52 ..
+-rw-r--r-- 1 root root 1678 Oct 17 22:15 config.yml
+
+/home/wera-admin/cloudflared-frank/:
+total 44
+drwxr-xr-x 2 root root 4096 Nov 26 12:14 .
+drwxr-xr-x 3 root root 4096 Oct 14 21:28 ..
+-rw-r--r-- 1 root root 3013 Nov 26 12:14 config.yml
+-rw-r--r-- 1 root root 2040 Nov 12 20:55 config.yml.bak-20261112T205503Z
+-rw-r--r-- 1 root root 3252 Nov 26 12:14 config.yml.bak-before-clean-rewrite
+-rw-r--r-- 1 root root 2815 Nov 12 21:05 config.yml.bak-before-incity-staging-20261126T120859Z
+-rw-r--r-- 1 root root 2815 Nov 12 21:05 config.yml.bak-before-incity-staging-docker
+-rw-r--r-- 1 root root 3013 Nov 26 12:08 config.yml.bak-before-incity-staging-hyphen
+-rw-r--r-- 1 root root 2425 Nov 12 21:04 config.yml.bak-before-wera-alias-20261112T210442Z
+-rw-r--r-- 1 root root  175 Oct 14 21:32 credentials.json
+-rw-r--r-- 1 root root  475 Oct 14 21:28 docker-compose.yml

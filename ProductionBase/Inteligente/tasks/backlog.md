@@ -105,3 +105,59 @@
 - Problem: The external partner-led Financial Automation Discovery Pilot is deferred until Inteligente has validated Consultancy Automation on its own consultancy operations; no internal workflow, baseline, host, or outcome is yet defined.
 - Scope: Select a bounded internal workflow; document its owner, data boundary, and any required authorization; define a comparable baseline and workflow-appropriate efficiency/outcome measures; decide whether an implementation or host is needed without assuming Frank, Odoo Online, or SolarSeed; run the internal validation and record results, limitations, and a go/no-go decision.
 - Acceptance: A dated internal validation record documents the selected workflow, scope/data boundary, baseline, measures, system/hosting used (or why none was needed), pre/post results, limitations, and explicit validation decision. No external Financial Automation pilot begins until this record supports internal validation and HC-016's existing external safety/data-flow gates pass; the partner pilot remains deferred, not cancelled.
+
+
+## HC-022 Cash goal EUR 10k after-tax by 2026-12-03
+- Problem: Debt clearance requires a time-bounded profit target; without a single north star, capacity scatters across loops.
+- Scope: Operate four revenue loops per `KnowledgeBase/kb-revenue-streams/docs/model/07-revenue-streams.md` with A (enterprise pilot) as P0; weekly scoreboard in metrics doc.
+- Acceptance: EUR 10k after-tax profit evidenced in books by 2026-12-03, or written no-go with residual plan.
+
+## HC-023 Thursday financial partners meeting
+- Problem: Partners are the reachable enterprise buyers; meeting is scheduled and needs structured outcomes.
+- Scope: Run `tasks/financial-partners-meeting-prep-thursday.md`; capture decision, 3 workflows, data whitelist, commercial path.
+- Acceptance: Dated meeting record linked from `kb-key-partners` and metrics scoreboard.
+
+## HC-024 InCity plan + evaluation (not full build)
+- Problem: Tourism design customer is InCity (Invisible City Tours / Vasco da Lama), previously mislabeled; needs commercial evaluation pack.
+- Scope: Plan/eval one-pager from `kb-customers/docs/gtm/07-tourism-incity-segments.md` and `kb-value-proposition/docs/products/06-tourism-automation.md`; no full production build unless paid.
+- Acceptance: Pack shared with operator; go/no-go recorded.
+
+## HC-025 Shared automation factory on Frank (parallel)
+- Problem: Demo requires Odoo+Nextcloud+agents; Frank restore is WIP in SolarCity.
+- Scope: Track SolarCity issue #4; define internal website/back-office workflow as HC-021 instance; no partner raw data on Frank.
+- Acceptance: Inventory evidence + walkthrough storyboard (even partial) usable in partner/InCity conversations.
+
+## HC-026 External research intake
+- Problem: Several pricing/market claims need fresh web validation.
+- Scope: Delegate `tasks/research-external-search-delegate-2026-10-19.md`; file results under Research/External-Search; patch KB.
+- Acceptance: R-01..R-08 answered or explicitly blocked with sources.
+
+
+## HC-027 Paid pilot commercial one-pager
+- Problem: 2026-10-22 partner meeting needs a concrete commercial ask before verbal sprawl.
+- Scope: Draft and finalize one-pager per `tasks/one-pager-paid-pilot-offer-draft.md`; price band research-aware (€6k–€15k class, not fixed proven €15k).
+- Acceptance: Screen-share/print ready before 2026-10-22 12:00; Claire=Ops / Stuart=Financial correct; post-meeting numbers filed.
+
+## HC-028 WeRa Hosting G1 inventory (Frank Odoo) — done 2026-11-13
+- Problem: Hosting research deferred live inventory; Frank already serves public brands without a portable domain→runtime→DB map.
+- Scope: Read-only discovery on Frank; write `ops/g1-inventory-frank-odoo-2026-11-13.md` (no secrets, no prod changes).
+- Acceptance: G1 artifact lists units, tenant_ids, edge routes, modules/versions, D01 gaps, open owner questions. **Done** — see `ops/README.md`.
+- Non-scope: G2–G6, tenant splits, tunnel edits, secret rotation execution.
+
+## HC-029 WeRa Hosting edge hygiene (change-controlled)
+- Progress: **Done 2026-12-09** — stale twin `/data/wera-sites/cloudflared/config.yml` → `config.yml.stale-20261209T153836Z` + README.STALE; canonical hash `43c8e59e…`; `odoo-frank` **kept** (Filantropia live 8069); probes 200; evidence `ops/evidence/edge-hygiene-final-2026-12-09.md`.
+
+## HC-030 WeRa Hosting owner parameters + InCity disposition (v3 retarget)
+- Progress: **Done 2026-11-17** — ODs confirmed (`ops/owner-decisions-wave1-2026-11-14.md`): RPO 24h, RTO &lt;8h best-effort, InCity exception review 2026-12-17, approver Mike.
+
+## HC-031 WeRa Hosting wave-1 confidentiality + backup gates
+- Progress: Backup+restore Nov 17; **daily cron + proven run 2026-12-09** (`ops/scripts/wera-sites-backup.sh`, `evidence/wave1-continuation-2026-12-09.md`). Confidentiality baseline **FAIL** (full admin only; 34/37 partners company_id null). T1–T12 still open (need drill + scoped users; host RAM tight).
+- Off-host: metadata in repo; **blobs still on Frank only**.
+
+## HC-032 WeRa Hosting Phase 3–4 execution (gated)
+- Progress: Backup automation done; drill cleaned; **edge stale-twin hygiene done 2026-12-09**. ACL/residue / T1–T12 still open.
+
+## HC-033 OD-2 InCity exception review (due 2026-12-17)
+- Problem: Exception `EX-2026-11-INCITY-SEPARATE-UNIT` review date approaching; staging unit also on Frank (`:8074`).
+- Scope: Extend 90 days or charter merge after shared-core T-suite; record decision in ops.
+- Acceptance: Written confirm in `owner-decisions` or continuation evidence.
