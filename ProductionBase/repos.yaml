@@ -102,8 +102,9 @@ repos:
     path: ProductionBase/CountryCards
     agent_security_manifest: security/agents/manifest.yaml
     agent_security_policy: wera-agent-baseline-0.1
+    gitea_url: http://127.0.0.1:3000/wera-global/CountryCards.git
     default_branch: main
-    status: incubation
+    status: active
     role: country-as-class meme CCG inspired by Hearthstone 2014 mechanics
-    vcs_mode: native
-    baseline_policy: enforced
+    vcs_mode: submodule
+    baseline_policy: delegated
