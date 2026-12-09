@@ -34,3 +34,7 @@
 	path = ProductionBase/SolarCity
 	url = http://127.0.0.1:3000/wera-global/SolarCity.git
 	branch = main
+[submodule "ProductionBase/CountryCards"]
+	path = ProductionBase/CountryCards
+	url = http://127.0.0.1:3000/wera-global/CountryCards.git
+	branch = main

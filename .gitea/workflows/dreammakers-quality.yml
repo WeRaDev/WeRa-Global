@@ -21,11 +21,12 @@ jobs:
       run:
         working-directory: ProductionBase/DreamMakers
     steps:
-      - name: Checkout without persistent credentials or submodules
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      # Align with productionbase-registry-validate: no private token required.
+      # AGENT_BASELINE_READ_TOKEN is not configured on this Gitea and broke checkout.
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
           github-server-url: http://host.docker.internal:3000
-          token: ${{ secrets.AGENT_BASELINE_READ_TOKEN }}
           persist-credentials: false
           submodules: false
       - name: Require Python 3.11 or newer
