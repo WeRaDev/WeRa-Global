@@ -1,0 +1,19 @@
+{
+  "captured_at_utc": "2026-11-17T16:43:59Z",
+  "completed_at_utc": "2026-11-17T16:46:04Z",
+  "host": "wera-ss-pt-sn-1",
+  "unit": "unit-wera-sites",
+  "database": "wera_sites",
+  "odoo_http": "127.0.0.1:8070",
+  "artifacts": [
+    "docker-compose.yml",
+    "filestore.tar.gz",
+    "image-id.txt",
+    "odoo-version.txt",
+    "odoo.conf.redacted",
+    "wera_sites.dump"
+  ],
+  "rpo_target_hours": 24,
+  "dump_seconds_approx": 22,
+  "notes": "Paired DB+filestore backup; OD-11 proceed 2026-11-17. Filestore via docker alpine tar if host perms blocked."
+}

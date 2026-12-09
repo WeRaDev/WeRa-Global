@@ -1,0 +1,8 @@
+incity-site-odoo	Up 5 days	8071-8072/tcp, 127.0.0.1:8073->8069/tcp
+incity-site-odoo-staging	Up 5 days	8071-8072/tcp, 127.0.0.1:8074->8069/tcp
+filantropia-cloudflared-frank	Up 5 days	
+incity-site-db	Up 5 days (healthy)	5432/tcp
+wera-sites-odoo	Up 5 days	8071-8072/tcp, 127.0.0.1:8070->8069/tcp
+wera-sites-db	Up 5 days (healthy)	5432/tcp
+filantropia-odoo	Up 5 days (healthy)	127.0.0.1:8069->8069/tcp, 8071-8072/tcp
+filantropia-odoo-db	Up 5 days (healthy)	5432/tcp

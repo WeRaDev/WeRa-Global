@@ -1,0 +1,17 @@
+{
+  "captured_at_utc": "2026-12-09T15:33:04Z",
+  "host": "wera-ss-pt-sn-1",
+  "unit": "unit-wera-sites",
+  "database": "wera_sites",
+  "artifacts": [
+    "SHA256SUMS",
+    "docker-compose.yml",
+    "filestore.tar.gz",
+    "image-id.txt",
+    "odoo-version.txt",
+    "odoo.conf.redacted",
+    "wera_sites.dump"
+  ],
+  "rpo_target_hours": 24,
+  "retention_days": 7
+}

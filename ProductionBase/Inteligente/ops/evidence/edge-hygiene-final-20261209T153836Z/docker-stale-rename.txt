@@ -1,0 +1,6 @@
+moved_ok
+total 16
+drwxr-xr-x    2 root     root          4096 Dec  9 15:38 .
+drwxr-xr-x    1 root     root          4096 Dec  9 15:38 ..
+-rw-r--r--    1 root     root           303 Dec  9 15:38 README.STALE.txt
+-rw-r--r--    1 root     root          1678 Oct 17 21:15 config.yml.stale-20261209T153836Z

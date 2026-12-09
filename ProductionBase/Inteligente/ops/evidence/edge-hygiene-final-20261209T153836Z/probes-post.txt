@@ -1,0 +1,7 @@
+=== POST PROBES ===
+https://wera.global/ -> 200
+https://www.fonsecagardens.pt/ -> 200
+https://inteligente.site/ -> 200
+https://www.invisiblecity.site/ -> 200
+https://odoo-frank.wera.global/ -> 200
+https://incity-staging.wera.global/ -> 200

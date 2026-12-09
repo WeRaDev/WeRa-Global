@@ -22,13 +22,17 @@ No document here authorizes production restructuring by itself. State-changing w
 |----------|------|
 | `v3-shared-platform-baseline-g1-delta-2026-11-14.md` | **Active ops baseline** — v3 decisions, G1 delta, wave plan, InCity exception recommendation |
 | `g1-inventory-frank-odoo-2026-11-13.md` | **G1 Inventory** — domain → host → runtime → DB → filestore map |
-| `owner-decisions-wave1-2026-11-14.md` | **Phase 0** — owner confirmations (draft defaults) |
+| `owner-decisions-wave1-2026-11-14.md` | **Phase 0 CONFIRMED** 2026-11-17 |
 | `delta-discovery-access-recovery-2026-11-14.md` | **Phase 1** — users/ACL/sharing/mail/backup signals |
-| `wave1-design-package-2026-11-14.md` | **Phase 2** — matrices, tests, backup/edge design, change checklist |
-| `service-limitations-shared-platform-wave1.md` | Internal/commercial limits one-pager (draft) |
-| `incity/` | **InCity on Frank** — community Odoo 19 shim, compose template, backup evidence |
+| `wave1-design-package-2026-11-14.md` | **Phase 2** — matrices, tests, backup/edge design |
+| `service-limitations-shared-platform-wave1.md` | Internal/commercial limits one-pager |
+| `evidence/wave1-execution-2026-11-17.md` | Nov 17 backup + restore drill + partial edge |
+| `evidence/wave1-continuation-2026-12-09.md` | **Dec 9** daily backup cron, conf baseline, edge/InCity delta |
+| `evidence/20261209T153121Z/` | Latest backup metadata (hashes/manifest) |
+| `scripts/wera-sites-backup.sh` | Daily paired backup script (mirror of host) |
+| `incity/` | InCity on Frank — shim/compose/backup notes |
 
-**Execution hold:** Phase 3 (edge/ACL prod) and Phase 4 (copy/restore drills) need explicit owner approval per change.
+**Execution:** OD confirmed. Daily backup **cron live** (02:30 UTC). Edge hygiene **2026-12-09:** stale twin renamed; canonical tunnel documented (`evidence/edge-hygiene-final-2026-12-09.md`). Filantropia on `:8069` — `odoo-frank` route **kept**. T1–T12 ACL suite still open. OD-2 review due **2026-12-17**.
 
 ## Rules
 

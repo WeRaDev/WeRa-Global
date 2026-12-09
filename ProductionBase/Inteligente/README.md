@@ -21,6 +21,7 @@ When automation delivery code is introduced (e.g. for Financial Automation imple
 ## Project structure
 - `KnowledgeBase/`: business-model-canvas-shaped knowledgebase (`kb-*` domain folders), mirroring the umbrella `KnowledgeBase/` structure.
 - `Resources/Documents/Research/`: existing desk research, competitive analysis, and pricing benchmarks (canonical evidence source; not duplicated elsewhere).
+- `ops/`: operational discovery and hosting inventory (WeRa Hosting gates; no secrets).
 - `docs/adr/`: architecture/business decision records.
 - `tasks/`: sprint-ready work items.
 - `skills/`: project-specific agent skills.
